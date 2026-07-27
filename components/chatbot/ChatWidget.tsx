@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { COLOR, EASE } from "@/lib/tokens";
 import { VMark } from "@/components/opening/VMark";
 import { CHAT_TOPICS, CHAT_GREETING, CHAT_FALLBACK_PROMPT, ChatTopic } from "@/content/chatbotFaq";
+import { useNavVisibility } from "@/lib/context/NavVisibilityContext";
 
 type Message = { from: "bot" | "user"; text: string; link?: { label: string; href: string } };
 
@@ -31,6 +33,12 @@ function matchTopic(input: string): ChatTopic | null {
 }
 
 export function ChatWidget() {
+  const pathname = usePathname();
+  const { visible: introVisible } = useNavVisibility();
+  // Same rule Nav follows: on the homepage, wait for the opening
+  // sequence to finish; on every other route, just show it.
+  const canShow = pathname === "/" ? introVisible : true;
+
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([{ from: "bot", text: CHAT_GREETING }]);
   const [inputValue, setInputValue] = useState("");
@@ -90,7 +98,11 @@ export function ChatWidget() {
   }
 
   return (
-    <div style={{ position: "fixed", bottom: 24, right: 24, zIndex: 200 }}>
+    <motion.div
+      animate={{ opacity: canShow ? 1 : 0, y: canShow ? 0 : 12 }}
+      transition={{ duration: 0.5, ease: EASE.standard }}
+      style={{ position: "fixed", bottom: 24, right: 24, zIndex: 200, pointerEvents: canShow ? "auto" : "none" }}
+    >
       <AnimatePresence>
         {open && (
           <motion.div
@@ -238,6 +250,6 @@ export function ChatWidget() {
           color: rgba(250, 249, 246, 0.35);
         }
       `}</style>
-    </div>
+    </motion.div>
   );
 }
