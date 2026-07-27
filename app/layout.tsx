@@ -7,6 +7,7 @@ import { NavMount } from "@/components/layout/NavMount";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { ChatWidget } from "@/components/chatbot/ChatWidget";
 import { NavVisibilityProvider } from "@/lib/context/NavVisibilityContext";
+// @ts-ignore: CSS module type declarations are not present in this project setup.
 import "./globals.css";
 
 // Variable fonts, self-hosted via next/font (no runtime CDN request,
@@ -66,9 +67,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <NavVisibilityProvider>
           <NavMount links={navLinks} />
           <PageTransition>{children}</PageTransition>
+          <ChatWidget />
         </NavVisibilityProvider>
         <Footer content={footerContent} navLinks={navLinks} capabilities={capabilities} featuredProjects={featuredProjects} contactInfo={contactInfo} />
-        <ChatWidget />
       </body>
     </html>
   );
