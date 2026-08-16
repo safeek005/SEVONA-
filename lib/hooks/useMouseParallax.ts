@@ -17,6 +17,7 @@ export function useMouseParallax(reducedMotion: boolean): { x: MotionValue<numbe
 
   useEffect(() => {
     if (reducedMotion || typeof window === "undefined") return;
+    if (window.matchMedia("(max-width: 768px)").matches) return;
 
     const handleMove = (e: MouseEvent) => {
       rawX.set((e.clientX / window.innerWidth - 0.5) * 2);

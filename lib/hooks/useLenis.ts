@@ -20,6 +20,7 @@ export function useLenis(reducedMotion: boolean) {
 
   useEffect(() => {
     if (reducedMotion || typeof window === "undefined") return;
+    if (window.matchMedia("(max-width: 768px)").matches) return;
 
     const lenis = new Lenis({
       duration: 1.1,

@@ -33,7 +33,9 @@ export function useHeroScrollProgress(heroRef: RefObject<HTMLElement>, active: b
   }, [heroRef]);
 
   useEffect(() => {
-    if (!active) return;
+    if (!active || typeof window === "undefined") return;
+    if (window.matchMedia("(max-width: 768px)").matches) return;
+
     let ticking = false;
     const onScroll = () => {
       if (ticking) return;

@@ -39,6 +39,7 @@ const jetbrainsMono = JetBrains_Mono({
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await getSEO("home");
   return {
+    metadataBase: new URL("https://sevona.tech"),
     title: seo.title,
     description: seo.description,
     robots: seo.noIndex ? { index: false, follow: false } : undefined,
@@ -46,6 +47,8 @@ export async function generateMetadata(): Promise<Metadata> {
       title: seo.title,
       description: seo.description,
       type: "website",
+      url: "https://sevona.tech",
+      siteName: "SEVONA",
       images: seo.ogImage ? [seo.ogImage] : undefined,
     },
   };

@@ -27,7 +27,7 @@ export function CapabilitiesTeaser({ chapters }: CapabilitiesTeaserProps) {
         </div>
         <Reveal delay={chapters.length * 70}>
           <Link href="/services" className="sevona-link-arrow" style={{ display: "inline-flex", marginTop: 24, fontFamily: "var(--font-sans)", fontWeight: 680, fontSize: 14, color: COLOR.signalDark, textDecoration: "none" }}>
-            Explore our services <span aria-hidden="true">&rarr;</span>
+            Build with SEVONA <span aria-hidden="true">&rarr;</span>
           </Link>
         </Reveal>
       </div>

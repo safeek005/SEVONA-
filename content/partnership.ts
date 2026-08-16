@@ -1,4 +1,5 @@
 import { PartnershipContent } from "@/types";
+import { contactInfo } from "@/data/company";
 
 export const partnershipContent: PartnershipContent = {
   hinge: "— then the next part is simple.",
@@ -14,7 +15,7 @@ export const partnershipContent: PartnershipContent = {
   budgetPlaceholder: "Only if you already have a number in mind.",
   sendLabel: "Send",
   responseExpectation: "A reply usually comes within a few business days.",
-  alternateContactLine: "Prefer email? hello@sevona.studio",
+  alternateContactLine: `Prefer email? ${contactInfo.email}`,
   confirmation: {
     headline: "Received.",
     body: "We read every message ourselves — no inbox triage, no automated reply. If this is a fit, you'll hear from us within a few days.",
