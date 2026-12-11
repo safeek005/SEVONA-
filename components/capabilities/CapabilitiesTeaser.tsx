@@ -110,11 +110,10 @@ export function CapabilitiesTeaser({ chapters }: CapabilitiesTeaserProps) {
             return (
               <div
                 key={chapter.slug}
-                className={`py-5 sm:py-9 flex flex-col justify-between gap-4 sm:gap-6 min-w-0 ${
-                  isLeftCol
-                    ? "min-[340px]:pr-3.5 sm:pr-8 lg:pr-12 min-[340px]:border-r min-[340px]:border-black/10"
-                    : "min-[340px]:pl-3.5 sm:pl-8 lg:pl-12"
-                } ${isTopRow ? "border-b border-black/10" : "border-b min-[340px]:border-b-0 border-black/10 last:border-b-0"}`}
+                className={`py-5 sm:py-9 flex flex-col justify-between gap-4 sm:gap-6 min-w-0 ${isLeftCol
+                  ? "min-[340px]:pr-3.5 sm:pr-8 lg:pr-12 min-[340px]:border-r min-[340px]:border-black/10"
+                  : "min-[340px]:pl-3.5 sm:pl-8 lg:pl-12"
+                  } ${isTopRow ? "border-b border-black/10" : "border-b min-[340px]:border-b-0 border-black/10 last:border-b-0"}`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2.5 sm:mb-4">

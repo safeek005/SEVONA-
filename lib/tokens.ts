@@ -30,12 +30,18 @@ export const EASE = {
  * scrolling or delays access to the headline and CTAs).
  */
 export const TIMING = {
-  lettersFadeMs: 220,
-  holdMs: 140,
-  constructMs: 620,
+  introSplitHoldMs: 70,
+  constructMs: 520,
+  poiseBeatMs: 130,
+  flightMs: 560,
+  backdropFadeMs: 420,
+  wordmarkResolveDelayMs: 220,
+  wordmarkResolveMs: 320,
+  heroRevealDelayMs: 250,
+  heroRevealMs: 400,
 } as const;
 
-export const LOADING_STAGE_MS = TIMING.lettersFadeMs + TIMING.holdMs;
+export const LOADING_STAGE_MS = TIMING.introSplitHoldMs + TIMING.constructMs;
 
 export const CONTAINER_CLASS = "max-w-[90rem] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14";
 

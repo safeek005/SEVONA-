@@ -3,9 +3,11 @@ import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
 import { getSEO, getFooterContent, getNavigation, getCapabilities, getFeaturedProjects, getContactInfo } from "@/lib/content";
 import { Footer } from "@/components/layout/Footer";
 import { NavMount } from "@/components/layout/NavMount";
+import { OpeningCurtain } from "@/components/opening/OpeningCurtain";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { ChatWidget } from "@/components/chatbot/ChatWidget";
 import { NavVisibilityProvider } from "@/lib/context/NavVisibilityContext";
+import { OpeningProvider } from "@/lib/context/OpeningContext";
 // @ts-ignore: CSS module type declarations are not present in this project setup.
 import "./globals.css";
 
@@ -63,9 +65,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     >
       <body className="font-sans">
         <NavVisibilityProvider>
-          <NavMount links={navLinks} />
-          <PageTransition>{children}</PageTransition>
-          <ChatWidget />
+          <OpeningProvider>
+            <OpeningCurtain />
+            <NavMount links={navLinks} />
+            <PageTransition>{children}</PageTransition>
+            <ChatWidget />
+          </OpeningProvider>
         </NavVisibilityProvider>
         <Footer
           content={footerContent}

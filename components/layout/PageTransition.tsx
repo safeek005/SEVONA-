@@ -17,7 +17,7 @@ export function PageTransition({ children }: PageTransitionProps) {
   const reducedMotion = useReducedMotion();
   const key = pathname === "/" ? "home" : pathname;
 
-  if (reducedMotion) return <>{children}</>;
+  if (reducedMotion || pathname === "/") return <>{children}</>;
 
   return (
     <motion.div

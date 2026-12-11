@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { COLOR, EASE, buildWhatsAppUrl } from "@/lib/tokens";
+import { useOpening } from "@/lib/context/OpeningContext";
 import { VMark } from "@/components/opening/VMark";
 import { CHAT_TOPICS, CHAT_GREETING, CHAT_FALLBACK_PROMPT, ChatTopic } from "@/content/chatbotFaq";
 import { contactInfo } from "@/data/company";
@@ -33,6 +34,7 @@ function matchTopic(input: string): ChatTopic | null {
 
 export function ChatWidget() {
   const reducedMotion = useReducedMotion();
+  const { phase } = useOpening();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([{ from: "bot", text: CHAT_GREETING }]);
   const [inputValue, setInputValue] = useState("");
@@ -88,6 +90,8 @@ export function ChatWidget() {
     }
   }
 
+  const introActive = !reducedMotion && phase !== "ready";
+
   return (
     <div
       style={{
@@ -95,6 +99,9 @@ export function ChatWidget() {
         bottom: "max(18px, env(safe-area-inset-bottom))",
         right: "max(18px, env(safe-area-inset-right))",
         zIndex: 40,
+        opacity: introActive ? 0 : 1,
+        pointerEvents: introActive ? "none" : "auto",
+        transition: reducedMotion ? "none" : "opacity 260ms ease-out",
       }}
     >
       <AnimatePresence>

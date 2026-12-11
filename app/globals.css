@@ -69,11 +69,13 @@ select:focus-visible {
     color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
     transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+
 .sevona-btn:hover {
   background-color: #2e43e0;
   border-color: #2e43e0;
   color: #ffffff;
 }
+
 .sevona-btn:active {
   transform: translateY(1px);
 }
@@ -100,10 +102,12 @@ select:focus-visible {
     border-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
     transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+
 .sevona-btn-signal:hover {
   background-color: #2234ba;
   border-color: #2234ba;
 }
+
 .sevona-btn-signal:active {
   transform: translateY(1px);
 }
@@ -131,6 +135,7 @@ select:focus-visible {
     color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
     background-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+
 .sevona-btn-quiet:hover {
   border-color: #141311;
   background-color: rgba(20, 19, 17, 0.035);
@@ -159,12 +164,14 @@ select:focus-visible {
     color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
     transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+
 .sevona-btn-hero-primary:hover,
 .sevona-btn-hero-primary:focus-visible {
   background-color: #ffffff;
   border-color: #141311;
   color: #141311;
 }
+
 .sevona-btn-hero-primary:active {
   transform: translateY(1px);
 }
@@ -192,12 +199,14 @@ select:focus-visible {
     color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
     transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+
 .sevona-btn-hero-secondary:hover,
 .sevona-btn-hero-secondary:focus-visible {
   background-color: #141311;
   border-color: #141311;
   color: #ffffff;
 }
+
 .sevona-btn-hero-secondary:active {
   transform: translateY(1px);
 }
@@ -206,6 +215,7 @@ select:focus-visible {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
 .sevona-no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -233,11 +243,13 @@ select:focus-visible {
     color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
     transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+
 .sevona-btn-inverse:hover {
   background-color: #5468ff;
   border-color: #5468ff;
   color: #ffffff;
 }
+
 .sevona-btn-inverse:active {
   transform: translateY(1px);
 }
@@ -249,6 +261,7 @@ select:focus-visible {
   gap: 6px;
   transition: color 180ms cubic-bezier(0.2, 0.8, 0.2, 1), gap 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+
 .sevona-link-arrow:hover {
   gap: 10px;
 }
@@ -256,6 +269,7 @@ select:focus-visible {
 .sevona-footer-link {
   transition: color 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+
 .sevona-footer-link:hover {
   color: #ffffff !important;
 }
@@ -283,7 +297,45 @@ select:focus-visible {
   }
 }
 
+/* Full-viewport opening screen failsafe + reduced-motion guarantee */
+@keyframes sevonaCurtainFailsafe {
+
+  0%,
+  99% {
+    visibility: visible;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+.sevona-opening-curtain,
+.sevona-opening-v-stage {
+  animation: sevonaCurtainFailsafe 4s steps(1, end) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
+
+  .sevona-opening-curtain,
+  .sevona-opening-v-stage {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  [data-hero-reveal="true"],
+  .sevona-wordmark-intro,
+  .sevona-wordmark-intro * {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
   .sevona-btn,
   .sevona-btn-signal,
   .sevona-btn-quiet,

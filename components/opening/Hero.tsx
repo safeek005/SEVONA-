@@ -3,14 +3,17 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { COLOR, CONTAINER_CLASS, Stage } from "@/lib/tokens";
+import { motion } from "framer-motion";
+import { COLOR, CONTAINER_CLASS, EASE, TIMING } from "@/lib/tokens";
+import { OpeningPhase } from "@/lib/context/OpeningContext";
 import { HeroContent } from "@/types";
 import { Wordmark } from "./Wordmark";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 interface HeroProps {
-  stage: Stage;
+  phase: OpeningPhase;
   reducedMotion: boolean;
+  heroVRef?: React.RefObject<HTMLSpanElement>;
   content: HeroContent;
 }
 
@@ -89,9 +92,8 @@ function BrowserWindow({
     <Link
       href={href}
       aria-label={`Open ${domain} case study`}
-      className={`group block no-underline sevona-browser-window ${
-        dark ? "sevona-browser-window--dark" : ""
-      } ${className}`}
+      className={`group block no-underline sevona-browser-window ${dark ? "sevona-browser-window--dark" : ""
+        } ${className}`}
     >
       <div
         className="flex items-center justify-between px-3"
@@ -269,7 +271,29 @@ function PhoneHeroPreview() {
   );
 }
 
-export function Hero({ stage, reducedMotion, content }: HeroProps) {
+export function Hero({ phase, reducedMotion, heroVRef, content }: HeroProps) {
+  const contentRevealed = reducedMotion || phase === "flying" || phase === "ready";
+
+  const copyTransition = reducedMotion
+    ? { duration: 0 }
+    : phase === "flying"
+      ? {
+          duration: TIMING.heroRevealMs / 1000,
+          delay: TIMING.heroRevealDelayMs / 1000,
+          ease: EASE.macro,
+        }
+      : { duration: 0 };
+
+  const mediaTransition = reducedMotion
+    ? { duration: 0 }
+    : phase === "flying"
+      ? {
+          duration: TIMING.heroRevealMs / 1000,
+          delay: (TIMING.heroRevealDelayMs + 70) / 1000,
+          ease: EASE.macro,
+        }
+      : { duration: 0 };
+
   return (
     <section
       id="top"
@@ -279,77 +303,96 @@ export function Hero({ stage, reducedMotion, content }: HeroProps) {
         {/* Left column: Wordmark + Headline + Supporting Copy + Black/White Hero Actions */}
         <div className="lg:col-span-5 min-w-0">
           <div className="mb-5 sm:mb-6">
-            <Wordmark stage={stage} reducedMotion={reducedMotion} />
+            <Wordmark phase={phase} reducedMotion={reducedMotion} vRef={heroVRef} />
           </div>
 
-          <h1
-            style={{
-              fontFamily: "var(--font-display)",
-              fontWeight: 400,
-              fontSize: "clamp(2.15rem, 4vw, 3.85rem)",
-              lineHeight: 1.06,
-              letterSpacing: "-0.025em",
-              color: COLOR.ink,
-              margin: "0 0 18px 0",
-              maxWidth: 540,
+          <motion.div
+            data-hero-reveal="true"
+            initial={false}
+            animate={{
+              opacity: contentRevealed ? 1 : 0,
+              y: contentRevealed ? 0 : 10,
             }}
+            transition={copyTransition}
           >
-            A better website starts with a{" "}
-            <em style={{ fontStyle: "italic", color: COLOR.ink }}>clearer</em> idea.
-          </h1>
-
-          <p
-            style={{
-              fontFamily: "var(--font-sans)",
-              fontWeight: 420,
-              fontSize: "clamp(0.98rem, 1.35vw, 1.08rem)",
-              lineHeight: 1.65,
-              color: COLOR.graphite,
-              margin: "0 0 26px 0",
-              maxWidth: 460,
-            }}
-          >
-            {content.lead}
-          </p>
-
-          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
-            <a
-              href={content.cta.href}
-              target={content.cta.external ? "_blank" : undefined}
-              rel={content.cta.external ? "noopener noreferrer" : undefined}
-              className="sevona-btn-hero-primary w-full sm:w-auto"
+            <h1
+              style={{
+                fontFamily: "var(--font-display)",
+                fontWeight: 400,
+                fontSize: "clamp(2.15rem, 4vw, 3.85rem)",
+                lineHeight: 1.06,
+                letterSpacing: "-0.025em",
+                color: COLOR.ink,
+                margin: "0 0 18px 0",
+                maxWidth: 540,
+              }}
             >
-              <WhatsAppIcon size={16} />
-              <span>{content.cta.label}</span>
-            </a>
+              A better website starts with a{" "}
+              <em style={{ fontStyle: "italic", color: COLOR.ink }}>clearer</em> idea.
+            </h1>
 
-            <a href={content.secondaryCta.href} className="sevona-btn-hero-secondary w-full sm:w-auto">
-              <span>{content.secondaryCta.label}</span>
-              <span aria-hidden="true">&darr;</span>
-            </a>
-          </div>
+            <p
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontWeight: 420,
+                fontSize: "clamp(0.98rem, 1.35vw, 1.08rem)",
+                lineHeight: 1.65,
+                color: COLOR.graphite,
+                margin: "0 0 26px 0",
+                maxWidth: 460,
+              }}
+            >
+              {content.lead}
+            </p>
 
-          <div
-            className="hidden md:flex mt-7 pt-5 flex-wrap gap-x-5 gap-y-1.5"
-            style={{ borderTop: `1px solid ${COLOR.border}` }}
-          >
-            {["Business websites", "Online stores", "Portfolios", "Custom web builds"].map((item) => (
-              <span
-                key={item}
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: 11.5,
-                  color: COLOR.graphite,
-                }}
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+              <a
+                href={content.cta.href}
+                target={content.cta.external ? "_blank" : undefined}
+                rel={content.cta.external ? "noopener noreferrer" : undefined}
+                className="sevona-btn-hero-primary w-full sm:w-auto"
               >
-                {item}
-              </span>
-            ))}
-          </div>
+                <WhatsAppIcon size={16} />
+                <span>{content.cta.label}</span>
+              </a>
+
+              <a href={content.secondaryCta.href} className="sevona-btn-hero-secondary w-full sm:w-auto">
+                <span>{content.secondaryCta.label}</span>
+                <span aria-hidden="true">&darr;</span>
+              </a>
+            </div>
+
+            <div
+              className="hidden md:flex mt-7 pt-5 flex-wrap gap-x-5 gap-y-1.5"
+              style={{ borderTop: `1px solid ${COLOR.border}` }}
+            >
+              {["Business websites", "Online stores", "Portfolios", "Custom web builds"].map((item) => (
+                <span
+                  key={item}
+                  style={{
+                    fontFamily: "var(--font-mono)",
+                    fontSize: 11.5,
+                    color: COLOR.graphite,
+                  }}
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </motion.div>
         </div>
 
         {/* Right column: Desktop layered collage + Tablet balanced composition + Phone compact switcher */}
-        <div className="lg:col-span-7 min-w-0">
+        <motion.div
+          className="lg:col-span-7 min-w-0"
+          data-hero-reveal="true"
+          initial={false}
+          animate={{
+            opacity: contentRevealed ? 1 : 0,
+            y: contentRevealed ? 0 : 14,
+          }}
+          transition={mediaTransition}
+        >
           {/* Desktop & 1024px landscape layered collage (>= 1024px) */}
           <div className="hidden lg:block relative w-full h-[430px] xl:h-[515px]">
             <div className="absolute left-0 top-0" style={{ width: "61%", zIndex: 10 }}>
@@ -426,7 +469,7 @@ export function Hero({ stage, reducedMotion, content }: HeroProps) {
 
           {/* Phone compact interactive preview (< 640px) */}
           <PhoneHeroPreview />
-        </div>
+        </motion.div>
       </div>
     </section>
   );

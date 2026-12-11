@@ -1,59 +1,47 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { COLOR, EASE, TIMING } from "@/lib/tokens";
+import { forwardRef } from "react";
+import { COLOR } from "@/lib/tokens";
 
 interface VGlyphProps {
-  /** True once construction should be locked (legs at rest, true point). */
-  active: boolean;
-  reducedMotion: boolean;
+  /** Whether the real Hero V should be visible (hidden while flying V is in transit). */
+  visible?: boolean;
 }
 
 /**
- * The only constructed letterform in the identity. Two triangular
- * legs, 105:100, meeting at a true point.
- *
- * It is never faded in and never drawn. While the word is held as
- * "SE ONA", the V is not in the room at all — opacity has no
- * transition, so its presence is instant, not a fade. The instant
- * construction begins, the legs are simply present, already split
- * apart, and only their POSITION animates to the locked point.
+ * The constructed V emblem (two 105:100 triangular legs meeting at a true point).
+ * Preserves exact inline box geometry (0.92em x 0.87619em) at all times so
+ * the opening V lands cleanly on this exact bounding box without layout shift.
  */
-export function VGlyph({ active, reducedMotion }: VGlyphProps) {
-  const positionTransition = reducedMotion
-    ? { duration: 0 }
-    : { duration: TIMING.constructMs / 1000, ease: EASE.reveal };
-
-  const legTransition = {
-    x: positionTransition,
-    y: positionTransition,
-    rotate: positionTransition,
-    opacity: { duration: 0 }, // presence is instant — only position animates
-  };
-
+export const VGlyph = forwardRef<HTMLSpanElement, VGlyphProps>(function VGlyph(
+  { visible = true },
+  ref
+) {
   return (
-    <svg
-      viewBox="0 0 105 100"
-      width="0.92em"
-      height="0.9em"
-      aria-hidden="true"
-      focusable="false"
-      style={{ display: "inline-block", verticalAlign: "-0.03em", overflow: "visible", flexShrink: 0 }}
+    <span
+      ref={ref}
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: "0.92em",
+        height: "0.87619em",
+        verticalAlign: "-0.02em",
+        flexShrink: 0,
+        opacity: visible ? 1 : 0,
+      }}
     >
-      <motion.polygon
-        points="0,0 24,0 52.5,100"
-        fill={COLOR.ink}
-        style={{ transformBox: "fill-box", transformOrigin: "center" }}
-        animate={active ? { x: 0, y: 0, rotate: 0, opacity: 1 } : { x: -7, y: -6, rotate: -6, opacity: 1 }}
-        transition={legTransition}
-      />
-      <motion.polygon
-        points="105,0 81,0 52.5,100"
-        fill={COLOR.ink}
-        style={{ transformBox: "fill-box", transformOrigin: "center" }}
-        animate={active ? { x: 0, y: 0, rotate: 0, opacity: 1 } : { x: 7, y: -6, rotate: 6, opacity: 1 }}
-        transition={legTransition}
-      />
-    </svg>
+      <svg
+        viewBox="0 0 105 100"
+        width="100%"
+        height="100%"
+        aria-hidden="true"
+        focusable="false"
+        style={{ display: "block", overflow: "visible" }}
+      >
+        <polygon points="0,0 24,0 52.5,100" fill={COLOR.ink} />
+        <polygon points="105,0 81,0 52.5,100" fill={COLOR.ink} />
+      </svg>
+    </span>
   );
-}
+});
