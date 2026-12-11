@@ -7,18 +7,20 @@ const config: Config = {
       colors: {
         ink: "#141311",
         paper: "#FCFCFB",
-        "paper-deep": "#F3F3F0",
-        graphite: "#6B6862",
+        "paper-deep": "#F4F3EF",
+        graphite: "#5B5852",
         reverse: "#FAF9F6",
         signal: "#2E43E0",
         "signal-dark": "#5468FF",
       },
       fontFamily: {
         sans: ["var(--font-sans)"],
+        display: ["var(--font-display)"],
         mono: ["var(--font-mono)"],
       },
       maxWidth: {
         "7xl": "80rem",
+        "8xl": "90rem",
       },
     },
   },

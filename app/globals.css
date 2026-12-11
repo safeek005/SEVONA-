@@ -4,6 +4,7 @@
 
 :root {
   --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
@@ -13,256 +14,285 @@
 
 html {
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   background-color: #fcfcfb;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
   margin: 0;
   background-color: #fcfcfb;
   color: #141311;
+  overflow-x: hidden;
 }
 
 ::selection {
-  background: rgba(46, 67, 224, 0.16);
+  background: rgba(46, 67, 224, 0.14);
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
   outline: 2px solid #2e43e0;
   outline-offset: 3px;
 }
 
-/* -----------------------------------------------------------------
-   Primary buttons. Filled, inverting on hover — two variants for the
-   two page contexts the site now has (light pages vs. the dark
-   Services/Contact pages). Both live here once, so every button on
-   the site stays visually identical without each component keeping
-   its own copy.
------------------------------------------------------------------- */
-
-/* For light (Paper) backgrounds: solid ink fill by default, flips to
-   a paper fill with signal text/border on hover — the accent color
-   doubling as the "this is active" signal already used for nav
-   underlines and card links elsewhere on the site. */
+/* Crisp architectural button system (restrained 3px radius, zero pill bloat) */
 .sevona-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 14px 30px;
+  min-height: 46px;
+  padding: 12px 22px;
   background-color: #141311;
   border: 1px solid #141311;
+  border-radius: 3px;
   color: #faf9f6;
   font-family: var(--font-sans);
-  font-weight: 680;
+  font-weight: 560;
   font-size: 14px;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    border-color 240ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    color 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  white-space: nowrap;
+  transition: background-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .sevona-btn:hover {
-  transform: scale(1.015);
-  box-shadow: 0 16px 34px rgba(20, 19, 17, 0.12);
-  background-color: #faf9f6;
+  background-color: #2e43e0;
+  border-color: #2e43e0;
+  color: #ffffff;
+}
+.sevona-btn:active {
+  transform: translateY(1px);
+}
+
+.sevona-btn-signal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 13px 24px;
+  background-color: #2e43e0;
+  border: 1px solid #2e43e0;
+  border-radius: 3px;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-weight: 580;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sevona-btn-signal:hover {
+  background-color: #2234ba;
+  border-color: #2234ba;
+}
+.sevona-btn-signal:active {
+  transform: translateY(1px);
+}
+
+.sevona-btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 12px 22px;
+  background-color: transparent;
+  border: 1px solid rgba(20, 19, 17, 0.2);
+  border-radius: 3px;
+  color: #141311;
+  font-family: var(--font-sans);
+  font-weight: 560;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  max-width: 100%;
+  transition: border-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sevona-btn-quiet:hover {
+  border-color: #141311;
+  background-color: rgba(20, 19, 17, 0.035);
+}
+
+.sevona-btn-hero-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 13px 24px;
+  background-color: #141311;
+  border: 1px solid #141311;
+  border-radius: 3px;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-weight: 580;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sevona-btn-hero-primary:hover,
+.sevona-btn-hero-primary:focus-visible {
+  background-color: #ffffff;
   border-color: #141311;
   color: #141311;
 }
-.sevona-btn:active {
-  transform: scale(0.99);
-  transition-duration: 120ms;
+.sevona-btn-hero-primary:active {
+  transform: translateY(1px);
 }
 
-/* For dark (Ink) backgrounds: solid paper fill by default — inverting
-   further into ink on hover would just vanish into the page, so
-   hover moves to the dark-mode signal token instead. Still reads as
-   "inverted": both fill and text swap, just anchored on the accent
-   rather than looping back to the page's own color. */
+.sevona-btn-hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 13px 24px;
+  background-color: #ffffff;
+  border: 1px solid rgba(20, 19, 17, 0.26);
+  border-radius: 3px;
+  color: #141311;
+  font-family: var(--font-sans);
+  font-weight: 580;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sevona-btn-hero-secondary:hover,
+.sevona-btn-hero-secondary:focus-visible {
+  background-color: #141311;
+  border-color: #141311;
+  color: #ffffff;
+}
+.sevona-btn-hero-secondary:active {
+  transform: translateY(1px);
+}
+
+.sevona-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.sevona-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 .sevona-btn-inverse {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 14px 30px;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 13px 24px;
   background-color: #faf9f6;
   border: 1px solid #faf9f6;
+  border-radius: 3px;
   color: #141311;
   font-family: var(--font-sans);
-  font-weight: 680;
+  font-weight: 580;
   font-size: 14px;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    border-color 240ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    color 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  white-space: nowrap;
+  transition: background-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .sevona-btn-inverse:hover {
-  transform: scale(1.015);
-  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.28);
-  background-color: #141311;
-  border-color: #faf9f6;
-  color: #faf9f6;
+  background-color: #5468ff;
+  border-color: #5468ff;
+  color: #ffffff;
 }
 .sevona-btn-inverse:active {
-  transform: scale(0.99);
-  transition-duration: 120ms;
+  transform: translateY(1px);
 }
 
-/* Secondary, quieter link — the teaser "→" links (Read why, Explore
-   our services, etc.) get a real hover state instead of a static
-   color with nothing happening on interaction. */
+/* Editorial arrow link */
 .sevona-link-arrow {
-  transition: color 200ms cubic-bezier(0.2, 0.8, 0.2, 1), gap 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
+  transition: color 180ms cubic-bezier(0.2, 0.8, 0.2, 1), gap 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .sevona-link-arrow:hover {
-  gap: 8px;
+  gap: 10px;
 }
 
-/* Footer social links — moved here from a styled-jsx block that
-   forced Footer into an unnecessary Client Component boundary. */
 .sevona-footer-link {
-  transition: color 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: color 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .sevona-footer-link:hover {
-  color: #5468ff;
+  color: #ffffff !important;
 }
 
-/* -----------------------------------------------------------------
-   Ambient environment. Kept as plain CSS + keyframes rather than
-   Framer Motion values: background-position drift over 30–100s is
-   a poor fit for a JS-driven animation loop and a good fit for the
-   browser's own compositor.
------------------------------------------------------------------- */
-.sevona-atmosphere {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-color: #fcfcfb;
-  background-image: radial-gradient(ellipse 70% 55% at 28% 22%, rgba(252, 252, 251, 0.95), rgba(252, 252, 251, 0) 62%),
-    radial-gradient(ellipse 65% 55% at 74% 78%, rgba(243, 243, 240, 0.9), rgba(243, 243, 240, 0) 62%),
-    radial-gradient(ellipse 90% 75% at 50% 46%, #fcfcfb, #fcfcfb 100%);
-  background-size: 220% 220%, 220% 220%, 100% 100%;
-  background-repeat: no-repeat;
-  animation: sevonaAtmosphereDrift 100s ease-in-out infinite;
-}
-@keyframes sevonaAtmosphereDrift {
-  0%,
-  100% {
-    background-position: 28% 22%, 74% 78%, 50% 46%;
-  }
-  50% {
-    background-position: 34% 27%, 68% 73%, 53% 43%;
-  }
+/* Restrained editorial browser window framing */
+.sevona-browser-window {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(20, 19, 17, 0.12);
+  background-color: #ffffff;
+  box-shadow: 0 22px 48px -18px rgba(20, 19, 17, 0.14), 0 4px 12px -4px rgba(20, 19, 17, 0.06);
+  transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.sevona-hero-light {
-  position: absolute;
-  left: 50%;
-  top: 32%;
-  width: min(1100px, 130vw);
-  height: min(1100px, 130vw);
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 252, 244, 0.95) 0%, rgba(255, 252, 244, 0) 62%);
-  animation: sevonaLightDrift 46s ease-in-out infinite;
-}
-@keyframes sevonaLightDrift {
-  0%,
-  100% {
-    transform: translate(-50%, -50%) translate(-1.4%, -1%) scale(1);
-  }
-  50% {
-    transform: translate(-50%, -50%) translate(1.6%, 1.2%) scale(1.035);
-  }
+.sevona-browser-window--dark {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #181a1d;
+  box-shadow: 0 26px 56px -18px rgba(10, 10, 12, 0.34), 0 4px 12px -4px rgba(10, 10, 12, 0.18);
 }
 
-.sevona-layer-far {
-  position: absolute;
-  left: 18%;
-  top: 8%;
-  width: min(900px, 110vw);
-  height: min(900px, 110vw);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(252, 252, 250, 0.5) 0%, rgba(252, 252, 250, 0) 65%);
-  animation: sevonaLayerFarDrift 74s ease-in-out infinite;
-}
-@keyframes sevonaLayerFarDrift {
-  0%,
-  100% {
-    transform: translate(0%, 0%);
-  }
-  50% {
-    transform: translate(1.6%, -1.2%);
-  }
-}
-
-/* -----------------------------------------------------------------
-   Site-wide paper texture. Deeper than, and separate from, the
-   Opening Experience's own .sevona-atmosphere / .sevona-hero-light /
-   .sevona-layer-far (untouched, still z-index -1, still hero-only in
-   practice). Two low-frequency turbulence layers, strictly grayscale,
-   drifting independently and slowly — "layered" comes from the two
-   different scales and speeds, not from any single busier texture.
------------------------------------------------------------------- */
-.sevona-paper-layer {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background-repeat: no-repeat;
-}
-
-.sevona-paper-layer--broad {
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='p1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p1)'/%3E%3C/svg%3E");
-  background-size: 160% 160%;
-  background-position: 20% 30%;
-  animation: sevonaPaperBroadDrift 150s ease-in-out infinite;
-}
-
-.sevona-paper-layer--fine {
-  opacity: 0.03;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='p2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p2)'/%3E%3C/svg%3E");
-  background-size: 135% 135%;
-  background-position: 60% 70%;
-  animation: sevonaPaperFineDrift 95s ease-in-out infinite;
-}
-
-@keyframes sevonaPaperBroadDrift {
-  0%,
-  100% {
-    background-position: 20% 30%;
-  }
-  50% {
-    background-position: 24% 34%;
-  }
-}
-@keyframes sevonaPaperFineDrift {
-  0%,
-  100% {
-    background-position: 60% 70%;
-  }
-  50% {
-    background-position: 55% 65%;
+@media (hover: hover) {
+  .sevona-browser-window:hover {
+    transform: translateY(-4px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sevona-paper-layer--broad,
-  .sevona-paper-layer--fine {
-    animation: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sevona-atmosphere,
-  .sevona-hero-light,
-  .sevona-layer-far {
-    animation: none;
+  .sevona-btn,
+  .sevona-btn-signal,
+  .sevona-btn-quiet,
+  .sevona-btn-hero-primary,
+  .sevona-btn-hero-secondary,
+  .sevona-btn-inverse,
+  .sevona-link-arrow,
+  .sevona-browser-window {
+    transition: none;
+    transform: none;
   }
 }

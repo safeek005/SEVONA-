@@ -11,24 +11,26 @@ interface RevealProps {
   className?: string;
 }
 
-/**
- * The one scroll-reveal mechanism used everywhere on the site outside
- * the opening sequence (which has its own, separate choreography).
- * Fade + rise, `macro` easing — matches the Story/Capabilities design
- * docs' own description of section entrances.
- */
-export function Reveal({ children, delay = 0, durationMs = 900, className }: RevealProps) {
+export function Reveal({ children, delay = 0, durationMs = 380, className }: RevealProps) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true, amount: 0.05 });
   const reducedMotion = useReducedMotion();
+
+  if (reducedMotion) {
+    return <div className={className}>{children}</div>;
+  }
 
   return (
     <motion.div
       ref={ref}
       className={className}
-      initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 26 }}
-      animate={inView || reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 26 }}
-      transition={{ duration: reducedMotion ? 0 : durationMs / 1000, delay: reducedMotion ? 0 : delay / 1000, ease: EASE.macro }}
+      initial={{ opacity: 0.96, y: 10 }}
+      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0.96, y: 10 }}
+      transition={{
+        duration: durationMs / 1000,
+        delay: Math.min(delay, 160) / 1000,
+        ease: EASE.macro,
+      }}
     >
       {children}
     </motion.div>

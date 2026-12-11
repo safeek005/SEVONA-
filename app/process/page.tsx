@@ -1,31 +1,59 @@
 import type { Metadata } from "next";
-import { getProcessSteps } from "@/lib/content";
+import { getProcessSteps, getSEO } from "@/lib/content";
 import { Process } from "@/components/process/Process";
-import { COLOR } from "@/lib/tokens";
+import { COLOR, CONTAINER_CLASS } from "@/lib/tokens";
+import { Reveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
-  title: "Process — SEVONA",
-  description: "How philosophy becomes products.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getSEO("process");
+  return { title: seo.title, description: seo.description };
+}
 
 export default async function Page() {
   const steps = await getProcessSteps();
   return (
-    <main style={{ backgroundColor: COLOR.paper, paddingTop: 60 }}>
-      <div className="max-w-3xl mx-auto px-6 md:px-10" style={{ paddingTop: 100, paddingBottom: 40 }}>
-        <p style={{ fontFamily: "var(--font-sans)", fontWeight: 680, fontSize: 13, letterSpacing: "0.1em", textTransform: "uppercase", color: "#2E43E0", marginBottom: 16 }}>
-          Process
-        </p>
-        <h1 style={{ fontFamily: "var(--font-sans)", fontWeight: 655, fontSize: "clamp(2.2rem,5.5vw,3.6rem)", color: COLOR.ink, letterSpacing: "-0.01em", marginBottom: 24 }}>
-          How philosophy becomes products
-        </h1>
-        <p style={{ fontFamily: "var(--font-sans)", fontSize: 18, lineHeight: 1.7, color: COLOR.graphite, maxWidth: 620 }}>
-          A belief is easy to state and expensive to keep. These four steps are how it actually
-          gets kept — on the fortieth revision, on the deadline nobody moved, on the detail no
-          one else would have checked. None of them are a formality; skipping any one of them is
-          exactly how a considered product turns into a merely finished one.
-        </p>
-      </div>
+    <main style={{ backgroundColor: COLOR.paper }}>
+      <section className={`${CONTAINER_CLASS} pt-28 md:pt-36 pb-10`}>
+        <Reveal>
+          <p
+            style={{
+              fontFamily: "var(--font-mono)",
+              fontSize: 11.5,
+              letterSpacing: "0.09em",
+              textTransform: "uppercase",
+              color: COLOR.signal,
+              margin: "0 0 12px 0",
+            }}
+          >
+            Process
+          </p>
+          <h1
+            style={{
+              fontFamily: "var(--font-display)",
+              fontWeight: 400,
+              fontSize: "clamp(2.2rem, 4.8vw, 3.7rem)",
+              lineHeight: 1.06,
+              letterSpacing: "-0.025em",
+              color: COLOR.ink,
+              margin: "0 0 18px 0",
+            }}
+          >
+            Clear steps, honest timelines, no surprises.
+          </h1>
+          <p
+            style={{
+              fontFamily: "var(--font-sans)",
+              fontSize: "clamp(1rem, 1.7vw, 1.12rem)",
+              lineHeight: 1.7,
+              color: COLOR.graphite,
+              margin: 0,
+              maxWidth: 620,
+            }}
+          >
+            Working with a studio shouldn&apos;t feel mysterious. Here is how we take a project from your first WhatsApp message to a fast, finished website.
+          </p>
+        </Reveal>
+      </section>
       <Process steps={steps} />
     </main>
   );

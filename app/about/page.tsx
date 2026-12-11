@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { getAboutPageContent } from "@/lib/content";
+import { getAboutPageContent, getSEO } from "@/lib/content";
 import { AboutPage } from "@/components/about/AboutPage";
 
-export const metadata: Metadata = {
-  title: "About — SEVONA",
-  description: "Why SEVONA exists — the belief and the philosophy behind every product decision.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getSEO("about");
+  return { title: seo.title, description: seo.description };
+}
 
 export default async function Page() {
   const content = await getAboutPageContent();

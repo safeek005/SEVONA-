@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { getCapabilities } from "@/lib/content";
+import { getCapabilities, getSEO } from "@/lib/content";
 import { Capabilities } from "@/components/capabilities/Capabilities";
 
-export const metadata: Metadata = {
-  title: "Services — SEVONA",
-  description: "Four kinds of problems. The same standard applied to all of them.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getSEO("services");
+  return { title: seo.title, description: seo.description };
+}
 
 export default async function Page() {
   const chapters = await getCapabilities();

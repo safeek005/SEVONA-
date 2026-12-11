@@ -1,140 +1,433 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useTransform } from "framer-motion";
-import { COLOR, EASE, TIMING, Stage } from "@/lib/tokens";
+import { useRef, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { COLOR, CONTAINER_CLASS, Stage } from "@/lib/tokens";
 import { HeroContent } from "@/types";
 import { Wordmark } from "./Wordmark";
-import { useMouseParallax } from "@/lib/hooks/useMouseParallax";
-import { useHeroScrollProgress } from "@/lib/hooks/useHeroScrollProgress";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 interface HeroProps {
   stage: Stage;
-  subStage: number; // 0 none, 1 eyebrow, 2 headline, 3 lead, 4 cta, 5 nav-ready
-  envVisible: boolean;
   reducedMotion: boolean;
-  /** All copy in this section — Hero renders it, it never writes it. */
   content: HeroContent;
 }
 
-const fadeUp = (visible: boolean, reducedMotion: boolean, durationMs = 700) => ({
-  animate: { opacity: visible ? 1 : 0, y: visible ? 0 : 10 },
-  transition: reducedMotion ? { duration: 0 } : { duration: durationMs / 1000, ease: EASE.macro },
-});
+interface HeroPreviewItem {
+  id: string;
+  tabLabel: string;
+  shortLabel: string;
+  href: string;
+  domain: string;
+  label: string;
+  src: string;
+  alt: string;
+  dark?: boolean;
+}
 
-export function Hero({ stage, subStage, envVisible, reducedMotion, content }: HeroProps) {
-  const heroRef = useRef<HTMLElement>(null);
-  const mouse = useMouseParallax(reducedMotion);
-  const isReady = stage === "ready";
-  const { scale, y: liftY, opacity: liftOpacity } = useHeroScrollProgress(heroRef, isReady);
+const HERO_PREVIEWS: HeroPreviewItem[] = [
+  {
+    id: "magazine",
+    tabLabel: "Magazine Co.",
+    shortLabel: "The Magazine Co.",
+    href: "/work/the-magazine-co",
+    domain: "mazine-tan.vercel.app",
+    label: "Client",
+    src: "/projects/magazine-cover.webp",
+    alt: "The Magazine Co. personalized printed magazine storefront preview",
+  },
+  {
+    id: "voxxer",
+    tabLabel: "Voxxer",
+    shortLabel: "Voxxer Motorsports",
+    href: "/work/voxxer-motorsports",
+    domain: "voxxermotorsports.in",
+    label: "Client",
+    src: "/projects/voxxer-cover.webp",
+    alt: "Voxxer Motorsports dark automotive performance storefront preview",
+    dark: true,
+  },
+  {
+    id: "maison",
+    tabLabel: "MAISON",
+    shortLabel: "MAISON",
+    href: "/work/maison",
+    domain: "maison-three-beta.vercel.app",
+    label: "Demo",
+    src: "/projects/maison-cover.webp",
+    alt: "MAISON fashion ecommerce demo storefront preview",
+  },
+];
 
-  const layerFarX = useTransform(mouse.x, (v) => v * 4);
-  const layerFarY = useTransform(mouse.y, (v) => v * 3);
-  const heroLightX = useTransform(mouse.x, (v) => v * 8);
-  const heroLightY = useTransform(mouse.y, (v) => v * 6);
+interface BrowserWindowProps {
+  href: string;
+  domain: string;
+  src: string;
+  alt: string;
+  label?: string;
+  dark?: boolean;
+  priority?: boolean;
+  sizes: string;
+  className?: string;
+  compact?: boolean;
+}
 
-  const envTransition = reducedMotion
-    ? { duration: 0 }
-    : { duration: TIMING.atmosphereFadeMs / 1000, ease: EASE.macro };
+function BrowserWindow({
+  href,
+  domain,
+  src,
+  alt,
+  label,
+  dark = false,
+  priority = false,
+  sizes,
+  className = "",
+  compact = false,
+}: BrowserWindowProps) {
+  return (
+    <Link
+      href={href}
+      aria-label={`Open ${domain} case study`}
+      className={`group block no-underline sevona-browser-window ${
+        dark ? "sevona-browser-window--dark" : ""
+      } ${className}`}
+    >
+      <div
+        className="flex items-center justify-between px-3"
+        style={{
+          height: compact ? 24 : 28,
+          backgroundColor: dark ? "#1F2125" : "#F5F4F0",
+          borderBottom: `1px solid ${dark ? "rgba(255,255,255,0.08)" : "rgba(20,19,17,0.08)"}`,
+        }}
+      >
+        <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+          <span
+            className="rounded-full"
+            style={{
+              width: compact ? 5 : 6,
+              height: compact ? 5 : 6,
+              backgroundColor: dark ? "rgba(255,255,255,0.22)" : "rgba(20,19,17,0.2)",
+            }}
+          />
+          <span
+            className="rounded-full"
+            style={{
+              width: compact ? 5 : 6,
+              height: compact ? 5 : 6,
+              backgroundColor: dark ? "rgba(255,255,255,0.16)" : "rgba(20,19,17,0.14)",
+            }}
+          />
+          <span
+            className="rounded-full"
+            style={{
+              width: compact ? 5 : 6,
+              height: compact ? 5 : 6,
+              backgroundColor: dark ? "rgba(255,255,255,0.12)" : "rgba(20,19,17,0.1)",
+            }}
+          />
+        </div>
 
+        <span
+          className="truncate px-2"
+          style={{
+            fontFamily: "var(--font-mono)",
+            fontSize: compact ? 10 : 10.5,
+            color: dark ? "rgba(255,255,255,0.62)" : COLOR.graphite,
+          }}
+        >
+          {domain}
+        </span>
+
+        {label ? (
+          <span
+            className="shrink-0"
+            style={{
+              fontFamily: "var(--font-mono)",
+              fontSize: compact ? 9 : 9.5,
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+              color: dark ? "rgba(255,255,255,0.54)" : COLOR.graphite,
+            }}
+          >
+            {label}
+          </span>
+        ) : (
+          <span className="w-4 shrink-0" aria-hidden="true" />
+        )}
+      </div>
+
+      <div className="relative w-full aspect-[16/10] overflow-hidden">
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          priority={priority}
+          sizes={sizes}
+          className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+        />
+      </div>
+    </Link>
+  );
+}
+
+function PhoneHeroPreview() {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+  const active = HERO_PREVIEWS[activeIdx];
+
+  function handleTouchStart(e: React.TouchEvent) {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  }
+
+  function handleTouchEnd(e: React.TouchEvent) {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = endX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(delta) < 36) return;
+    if (delta < 0) {
+      setActiveIdx((prev) => (prev + 1) % HERO_PREVIEWS.length);
+    } else {
+      setActiveIdx((prev) => (prev - 1 + HERO_PREVIEWS.length) % HERO_PREVIEWS.length);
+    }
+  }
+
+  return (
+    <div className="sm:hidden flex flex-col gap-3">
+      <div
+        className="flex items-center gap-1.5"
+        role="tablist"
+        aria-label="Featured hero previews"
+      >
+        {HERO_PREVIEWS.map((item, idx) => {
+          const isCurrent = idx === activeIdx;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={isCurrent}
+              onClick={() => setActiveIdx(idx)}
+              className="flex-1 min-w-0 px-2 py-2.5 text-center truncate cursor-pointer transition-colors duration-150"
+              style={{
+                minHeight: 40,
+                borderRadius: 3,
+                border: `1px solid ${isCurrent ? COLOR.ink : COLOR.border}`,
+                backgroundColor: isCurrent ? COLOR.ink : "#FFFFFF",
+                color: isCurrent ? COLOR.reverse : COLOR.ink,
+                fontFamily: "var(--font-mono)",
+                fontSize: 10.5,
+                letterSpacing: "0.02em",
+              }}
+            >
+              {item.tabLabel}
+            </button>
+          );
+        })}
+      </div>
+
+      <div onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+        <BrowserWindow
+          href={active.href}
+          domain={active.domain}
+          label={active.label}
+          src={active.src}
+          alt={active.alt}
+          dark={active.dark}
+          priority
+          sizes="92vw"
+        />
+      </div>
+
+      <div className="flex items-center justify-between pt-0.5">
+        <Link
+          href={active.href}
+          className="sevona-link-arrow no-underline"
+          style={{
+            fontFamily: "var(--font-sans)",
+            fontWeight: 560,
+            fontSize: 13,
+            color: COLOR.ink,
+          }}
+        >
+          Inspect {active.shortLabel} <span aria-hidden="true">&rarr;</span>
+        </Link>
+
+        <span
+          aria-live="polite"
+          style={{
+            fontFamily: "var(--font-mono)",
+            fontSize: 11,
+            color: COLOR.graphite,
+          }}
+        >
+          {String(activeIdx + 1).padStart(2, "0")} / {String(HERO_PREVIEWS.length).padStart(2, "0")}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export function Hero({ stage, reducedMotion, content }: HeroProps) {
   return (
     <section
       id="top"
-      ref={heroRef}
-      className="relative flex items-center justify-center overflow-hidden"
-      style={{ minHeight: "100vh" }}
+      className={`relative ${CONTAINER_CLASS} pt-24 sm:pt-28 lg:pt-28 xl:pt-32 pb-12 sm:pb-16 lg:pb-20 xl:pb-24`}
     >
-      {/* The environment is the first thing to appear — light, not
-          text — then holds, alive but unchanging, through the
-          silence that follows. Two layers only. */}
-      <motion.div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
-        animate={{ opacity: envVisible ? 1 : 0 }}
-        transition={envTransition}
-        style={{ x: layerFarX, y: layerFarY }}
-      >
-        <div className="sevona-layer-far" />
-      </motion.div>
+      <div className="grid lg:grid-cols-12 gap-8 lg:gap-8 xl:gap-12 items-center">
+        {/* Left column: Wordmark + Headline + Supporting Copy + Black/White Hero Actions */}
+        <div className="lg:col-span-5 min-w-0">
+          <div className="mb-5 sm:mb-6">
+            <Wordmark stage={stage} reducedMotion={reducedMotion} />
+          </div>
 
-      <motion.div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
-        animate={{ opacity: envVisible ? 1 : 0 }}
-        transition={envTransition}
-        style={{ x: heroLightX, y: heroLightY }}
-      >
-        <div className="sevona-hero-light" />
-      </motion.div>
+          <h1
+            style={{
+              fontFamily: "var(--font-display)",
+              fontWeight: 400,
+              fontSize: "clamp(2.15rem, 4vw, 3.85rem)",
+              lineHeight: 1.06,
+              letterSpacing: "-0.025em",
+              color: COLOR.ink,
+              margin: "0 0 18px 0",
+              maxWidth: 540,
+            }}
+          >
+            A better website starts with a{" "}
+            <em style={{ fontStyle: "italic", color: COLOR.ink }}>clearer</em> idea.
+          </h1>
 
-      <motion.div
-        className="relative flex flex-col items-center text-center px-6"
-        style={{ scale, y: liftY, opacity: liftOpacity }}
-      >
-        <Wordmark stage={stage} reducedMotion={reducedMotion} />
+          <p
+            style={{
+              fontFamily: "var(--font-sans)",
+              fontWeight: 420,
+              fontSize: "clamp(0.98rem, 1.35vw, 1.08rem)",
+              lineHeight: 1.65,
+              color: COLOR.graphite,
+              margin: "0 0 26px 0",
+              maxWidth: 460,
+            }}
+          >
+            {content.lead}
+          </p>
 
-        {isReady && (
-          <>
-            <motion.p
-              {...fadeUp(subStage >= 1, reducedMotion)}
-              className="flex items-center gap-2"
-              style={{
-                marginTop: 28,
-                fontFamily: "var(--font-sans)",
-                fontWeight: 680,
-                fontSize: 13,
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
-                color: COLOR.graphite,
-              }}
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+            <a
+              href={content.cta.href}
+              target={content.cta.external ? "_blank" : undefined}
+              rel={content.cta.external ? "noopener noreferrer" : undefined}
+              className="sevona-btn-hero-primary w-full sm:w-auto"
             >
+              <WhatsAppIcon size={16} />
+              <span>{content.cta.label}</span>
+            </a>
+
+            <a href={content.secondaryCta.href} className="sevona-btn-hero-secondary w-full sm:w-auto">
+              <span>{content.secondaryCta.label}</span>
+              <span aria-hidden="true">&darr;</span>
+            </a>
+          </div>
+
+          <div
+            className="hidden md:flex mt-7 pt-5 flex-wrap gap-x-5 gap-y-1.5"
+            style={{ borderTop: `1px solid ${COLOR.border}` }}
+          >
+            {["Business websites", "Online stores", "Portfolios", "Custom web builds"].map((item) => (
               <span
-                aria-hidden="true"
-                className="inline-block rounded-full"
-                style={{ width: 6, height: 6, backgroundColor: COLOR.signal }}
+                key={item}
+                style={{
+                  fontFamily: "var(--font-mono)",
+                  fontSize: 11.5,
+                  color: COLOR.graphite,
+                }}
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Right column: Desktop layered collage + Tablet balanced composition + Phone compact switcher */}
+        <div className="lg:col-span-7 min-w-0">
+          {/* Desktop & 1024px landscape layered collage (>= 1024px) */}
+          <div className="hidden lg:block relative w-full h-[430px] xl:h-[515px]">
+            <div className="absolute left-0 top-0" style={{ width: "61%", zIndex: 10 }}>
+              <BrowserWindow
+                href="/work/voxxer-motorsports"
+                domain="voxxermotorsports.in"
+                label="Client"
+                src="/projects/voxxer-cover.webp"
+                alt="Voxxer Motorsports dark automotive performance storefront preview"
+                dark
+                priority
+                sizes="(max-width: 1280px) 40vw, 560px"
               />
-              {content.eyebrow}
-            </motion.p>
+            </div>
 
-            <motion.h1
-              {...fadeUp(subStage >= 2, reducedMotion)}
-              style={{
-                marginTop: 20,
-                maxWidth: 780,
-                fontFamily: "var(--font-sans)",
-                fontSize: "clamp(1.9rem, 4.6vw, 3.4rem)",
-                fontWeight: 655,
-                letterSpacing: "-0.01em",
-                color: COLOR.ink,
-                lineHeight: 1.22,
-              }}
-            >
-              {content.headline}
-            </motion.h1>
+            <div className="absolute right-0 top-[38px] xl:top-[50px]" style={{ width: "57%", zIndex: 20 }}>
+              <BrowserWindow
+                href="/work/maison"
+                domain="maison-three-beta.vercel.app"
+                label="Demo"
+                src="/projects/maison-cover.webp"
+                alt="MAISON fashion ecommerce demo storefront preview"
+                priority
+                sizes="(max-width: 1280px) 38vw, 520px"
+              />
+            </div>
 
-            <motion.p
-              {...fadeUp(subStage >= 3, reducedMotion)}
-              style={{
-                marginTop: 20,
-                maxWidth: 520,
-                fontFamily: "var(--font-sans)",
-                fontWeight: 440,
-                fontSize: "clamp(1rem, 2vw, 1.2rem)",
-                lineHeight: 1.6,
-                color: COLOR.graphite,
-              }}
-            >
-              {content.lead}
-            </motion.p>
+            <div className="absolute bottom-0 left-[11%]" style={{ width: "64%", zIndex: 30 }}>
+              <BrowserWindow
+                href="/work/the-magazine-co"
+                domain="mazine-tan.vercel.app"
+                label="Client"
+                src="/projects/magazine-cover.webp"
+                alt="The Magazine Co. personalized printed magazine storefront preview"
+                priority
+                sizes="(max-width: 1280px) 42vw, 590px"
+              />
+            </div>
+          </div>
 
-            <motion.div {...fadeUp(subStage >= 4, reducedMotion, 600)} style={{ marginTop: 48 }}>
-              <a href={content.cta.href} className="sevona-btn">
-                {content.cta.label}
-              </a>
-            </motion.div>
-          </>
-        )}
-      </motion.div>
+          {/* Tablet deliberate balanced layout (640px–1023px) */}
+          <div className="hidden sm:flex lg:hidden flex-col gap-4">
+            <BrowserWindow
+              href="/work/the-magazine-co"
+              domain="mazine-tan.vercel.app"
+              label="Client"
+              src="/projects/magazine-cover.webp"
+              alt="The Magazine Co. personalized printed magazine storefront preview"
+              priority
+              sizes="(max-width: 1024px) 92vw, 720px"
+            />
+            <div className="grid grid-cols-2 gap-4">
+              <BrowserWindow
+                href="/work/voxxer-motorsports"
+                domain="voxxermotorsports.in"
+                label="Client"
+                src="/projects/voxxer-cover.webp"
+                alt="Voxxer Motorsports storefront preview"
+                dark
+                compact
+                sizes="(max-width: 1024px) 46vw, 350px"
+              />
+              <BrowserWindow
+                href="/work/maison"
+                domain="maison-three-beta.vercel.app"
+                label="Demo"
+                src="/projects/maison-cover.webp"
+                alt="MAISON fashion demo preview"
+                compact
+                sizes="(max-width: 1024px) 46vw, 350px"
+              />
+            </div>
+          </div>
+
+          {/* Phone compact interactive preview (< 640px) */}
+          <PhoneHeroPreview />
+        </div>
+      </div>
     </section>
   );
 }

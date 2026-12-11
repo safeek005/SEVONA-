@@ -4,41 +4,45 @@ export const processSteps: ProcessStep[] = [
   {
     order: 1,
     published: true,
-    name: "Think",
-    description: "We start by understanding the problem well enough to say no to most of the ideas it produces.",
+    name: "Talk & Clarify",
+    description:
+      "We start with a straightforward WhatsApp or call to understand your business, your audience, and what the website needs to achieve.",
     detail:
-      "Every engagement starts before any design tool opens. We sit with the actual problem — not the feature list someone assumed would solve it — until we understand it well enough to recognize which of the obvious ideas are wrong. Most of them are. Saying no early is cheaper than saying no after something's built.",
+      "No complicated onboarding decks or technical jargon. We look at what you offer, who your customers are, and what makes someone choose you—then decide what belongs on the site and what doesn't.",
     inPractice:
-      "In practice: a week of watching how something is actually used today, or a plain conversation about what's failing and why, before a single wireframe exists.",
+      "You get a clear outline of pages, scope, timeline, and pricing before a single pixel is designed.",
   },
   {
     order: 2,
     published: true,
-    name: "Design",
-    description: "Every decision is made twice — once for how it looks, once for how it holds up in six months.",
+    name: "Structure & Design",
+    description:
+      "We shape the layout, copy hierarchy, and visual direction—checked early on phone, tablet, and desktop sizes.",
     detail:
-      "Design here isn't a visual pass at the end. Every decision — a layout, a color, a piece of copy — gets reviewed twice: once for whether it looks right today, and once for whether it will still make sense after the fifth revision, the new stakeholder, the feature nobody planned for. Decisions that only survive the first review don't ship.",
+      "Every page is organized so a first-time visitor understands your offer within seconds. Rather than shrinking a desktop layout down as an afterthought, we design mobile and desktop together.",
     inPractice:
-      "In practice: fewer polished mockups shown, more real conversations about what happens when the content is longer than expected, or the user is on a five-year-old phone.",
+      "You review real layouts and copy early, with focused rounds of feedback so nothing feels unexpected.",
   },
   {
     order: 3,
     published: true,
-    name: "Build",
-    description: "Production code from day one. No throwaway prototypes pretending to be the real thing.",
+    name: "Build & Optimize",
+    description:
+      "We build with clean, modern code, optimized images, accessible controls, and direct enquiry or checkout integrations.",
     detail:
-      "What gets built is what ships — not a prototype that later gets \"properly\" rebuilt, which is where most of a project's real bugs and real technical debt quietly get introduced. Production-quality code from the first commit means there's no expensive second build hiding at the end of the timeline.",
+      "Speed and usability are treated as core features, not last-minute checks. Images are compressed in modern formats, animations stay light and optional, and forms or WhatsApp links are tested end to end.",
     inPractice:
-      "In practice: real data, real edge cases, and real performance budgets from the first working version — not added later as a cleanup pass that never quite happens.",
+      "You receive a private staging link to click through the live site on your own phone before launch.",
   },
   {
     order: 4,
     published: true,
-    name: "Refine",
-    description: "The last ten percent decides whether something feels inevitable or merely finished.",
+    name: "Launch & Support",
+    description:
+      "We take the site live on your domain, verify everything works cleanly, and stay available as your business grows.",
     detail:
-      "The gap between \"technically done\" and \"actually good\" is almost entirely in the last ten percent — the loading state nobody specced, the error message that actually helps, the transition that makes an interface feel considered instead of assembled. This is the stage most projects cut when the deadline gets tight. We don't.",
+      "A launch shouldn't feel like a cliff edge. We handle domain connection, basic SEO setup, final polish, and show you how to manage updates or product additions smoothly.",
     inPractice:
-      "In practice: a dedicated pass, after everything already works, whose only job is finding the parts that merely function and making them feel intentional.",
+      "Need new pages, seasonal edits, or new features later? We're a WhatsApp message away.",
   },
 ];

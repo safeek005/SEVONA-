@@ -44,14 +44,14 @@ export function VGlyph({ active, reducedMotion }: VGlyphProps) {
         points="0,0 24,0 52.5,100"
         fill={COLOR.ink}
         style={{ transformBox: "fill-box", transformOrigin: "center" }}
-        animate={active ? { x: 0, y: 0, rotate: 0, opacity: 1 } : { x: -7, y: -6, rotate: -5, opacity: 0 }}
+        animate={active ? { x: 0, y: 0, rotate: 0, opacity: 1 } : { x: -7, y: -6, rotate: -6, opacity: 1 }}
         transition={legTransition}
       />
       <motion.polygon
         points="105,0 81,0 52.5,100"
         fill={COLOR.ink}
         style={{ transformBox: "fill-box", transformOrigin: "center" }}
-        animate={active ? { x: 0, y: 0, rotate: 0, opacity: 1 } : { x: 7, y: -6, rotate: 5, opacity: 0 }}
+        animate={active ? { x: 0, y: 0, rotate: 0, opacity: 1 } : { x: 7, y: -6, rotate: 6, opacity: 1 }}
         transition={legTransition}
       />
     </svg>

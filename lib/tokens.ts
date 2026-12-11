@@ -1,70 +1,74 @@
 /**
- * SEVONA — Design tokens
- *
- * Source of truth: the locked SEVONA identity system + the four
- * approved design documents (Opening, Story, Capabilities, Case
- * Studies). Nothing in this file is a new decision — every value
- * here already existed in the design phase and is being carried
- * over verbatim.
- *
- * Do not add tokens speculatively. If a future section needs a
- * value that isn't here, that's a sign the design doc for that
- * section should be checked again before inventing one.
+ * SEVONA — Design tokens & shared contact utilities
  */
 
 export const COLOR = {
   ink: "#141311",
+  inkSoft: "#1E1D1A",
   paper: "#FCFCFB",
   paperDeep: "#F3F3F0",
-  graphite: "#6B6862",
+  paperWarm: "#ECEBE6",
+  graphite: "#5B5852",
   reverse: "#FAF9F6",
   signal: "#2E43E0",
-  signalDark: "#5468FF", // dark-mode signal, boosted 8% lightness per spec
-  border: "rgba(20,19,17,0.08)",
-  borderDark: "rgba(250,249,246,0.1)",
+  signalHover: "#2234BA",
+  signalDark: "#5468FF",
+  border: "rgba(20,19,17,0.1)",
+  borderStrong: "rgba(20,19,17,0.18)",
+  borderDark: "rgba(250,249,246,0.12)",
 } as const;
 
-// Framer Motion accepts cubic-bezier eases as 4-tuples. These are the
-// same curves used as CSS strings during the design/prototype phase —
-// only the representation changed, not the values.
 export const EASE = {
-  /** Page transitions, entrances. */
   macro: [0.16, 0.84, 0.44, 1] as [number, number, number, number],
-  /** Hover, dropdown, tab switch. */
   standard: [0.2, 0.8, 0.2, 1] as [number, number, number, number],
-  /** Button press, toggle. */
   micro: [0.2, 0.8, 0.2, 1] as [number, number, number, number],
-  /** The V's construction and the letters' resolve — reserved for
-   *  the wordmark only, per the identity system. Never reused as a
-   *  generic UI easing. */
   reveal: "easeOut" as const,
 } as const;
 
-// Motion timing — the opening sequence's choreography, in ms.
+/**
+ * Purposeful, fast opening choreography (~1.05s total, never blocks
+ * scrolling or delays access to the headline and CTAs).
+ */
 export const TIMING = {
-  atmosphereFadeMs: 900, // the environment is the first thing to appear
-  silenceMs: 600, // pure stillness once the atmosphere is present, before any text
-  lettersFadeMs: 900, // "SE ONA" resolving calmly into focus
-  holdMs: 1400, // deliberate pause on the incomplete word — the tension beat
-  constructMs: 1100, // the V's legs converging to a locked point — the climax
-  settleMs: 1000, // roughly one second of pure stillness after the word completes
+  lettersFadeMs: 220,
+  holdMs: 140,
+  constructMs: 620,
 } as const;
 
-export const LOADING_STAGE_MS =
-  TIMING.atmosphereFadeMs + TIMING.silenceMs + TIMING.lettersFadeMs + TIMING.holdMs;
+export const LOADING_STAGE_MS = TIMING.lettersFadeMs + TIMING.holdMs;
 
-// Font stand-ins: Inter and JetBrains Mono are both true variable
-// fonts, so fractional weights (655 / 680 / 620 / 560) render as
-// real interpolated cuts, not rounded stock weights — the closest
-// open approximation of "weight on a dial, not a switch" until the
-// licensed Sevona Sans / Sevona Mono files are dropped in via
-// next/font/local.
+export const CONTAINER_CLASS = "max-w-[90rem] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14";
+
 export const FONT_WEIGHT = {
-  display: 655, // hero / display, 72px+
-  heading: 620, // section headings, body-adjacent lockups
-  nav: 680, // navigation / small UI, 14–20px
-  signature: 560, // lowercase / signature contexts
+  display: 655,
+  heading: 620,
+  nav: 650,
+  signature: 560,
   body: 440,
 } as const;
 
-export type Stage = "loading" | "constructing" | "settling" | "ready";
+export type Stage = "loading" | "constructing" | "ready";
+
+export const WHATSAPP_NUMBER = "917200268812";
+export const WHATSAPP_DISPLAY = "+91 72002 68812";
+export const DEFAULT_WHATSAPP_MESSAGE =
+  "Hi SEVONA, I\u2019m looking for a website for my business.";
+
+export function buildWhatsAppUrl(message: string = DEFAULT_WHATSAPP_MESSAGE): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+const SERVICE_WHATSAPP_MESSAGES: Record<string, string> = {
+  "business-websites":
+    "Hi SEVONA, I\u2019m interested in a business website for my company.",
+  "online-stores":
+    "Hi SEVONA, I\u2019m interested in building an online store for my business.",
+  portfolios:
+    "Hi SEVONA, I\u2019m interested in a portfolio website to showcase my work.",
+  "custom-websites":
+    "Hi SEVONA, I\u2019m interested in a custom web experience tailored to my business.",
+};
+
+export function getServiceWhatsAppUrl(slug: string): string {
+  return buildWhatsAppUrl(SERVICE_WHATSAPP_MESSAGES[slug] ?? DEFAULT_WHATSAPP_MESSAGE);
+}

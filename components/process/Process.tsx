@@ -1,70 +1,90 @@
 import { ProcessStep } from "@/types";
-import { COLOR } from "@/lib/tokens";
+import { COLOR, CONTAINER_CLASS, buildWhatsAppUrl } from "@/lib/tokens";
 import { Reveal } from "@/components/ui/Reveal";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 interface ProcessProps {
   steps: ProcessStep[];
 }
 
-/**
- * A visual timeline — one continuous spine, numbered markers, each
- * step's content hanging off it. Replaces the previous full-bleed
- * text sections: same content, but the sequence itself is now the
- * visual, which is what a process page's layout should be arguing.
- * The step names are SEVONA's own (Think / Design / Build / Refine),
- * not renamed to a generic five-step template — the treatment
- * changed, the brand language didn't.
- */
 export function Process({ steps }: ProcessProps) {
   return (
     <section style={{ backgroundColor: COLOR.paper }}>
-      <div className="max-w-3xl mx-auto px-6 md:px-10" style={{ paddingTop: 72, paddingBottom: 140 }}>
-        <div style={{ position: "relative" }}>
-          {/* The spine */}
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute", left: 27, top: 8, bottom: 8, width: 1,
-              background: `linear-gradient(to bottom, transparent, ${COLOR.border} 40px, ${COLOR.border} calc(100% - 40px), transparent)`,
-            }}
-          />
-
-          <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 96 }}>
-            {steps.map((step, i) => (
-              <li key={step.name} style={{ position: "relative", paddingLeft: 88 }}>
-                <Reveal delay={i * 60}>
-                  {/* Marker */}
+      <div className={`${CONTAINER_CLASS} pt-4 pb-20`}>
+        <div style={{ borderTop: `1px solid ${COLOR.borderStrong}` }}>
+          {steps.map((step, i) => (
+            <Reveal key={step.name} delay={i * 40}>
+              <div
+                className="grid sm:grid-cols-12 gap-4 sm:gap-8 py-9 md:py-11"
+                style={{ borderBottom: `1px solid ${COLOR.border}` }}
+              >
+                <div className="sm:col-span-4">
                   <span
-                    aria-hidden="true"
                     style={{
-                      position: "absolute", left: 0, top: 0, width: 56, height: 56,
-                      display: "flex", alignItems: "center", justifyContent: "center",
-                      backgroundColor: COLOR.paper, border: `1px solid ${COLOR.border}`,
-                      borderRadius: "50%",
-                      fontFamily: "var(--font-mono)", fontSize: 15, color: COLOR.signal,
+                      fontFamily: "var(--font-mono)",
+                      fontSize: 12,
+                      fontWeight: 500,
+                      color: COLOR.signal,
                     }}
                   >
-                    {String(i + 1).padStart(2, "0")}
+                    Step {String(i + 1).padStart(2, "0")}
                   </span>
-
                   <h2
                     style={{
-                      fontFamily: "var(--font-sans)", fontWeight: 655, fontSize: "clamp(1.7rem,3.8vw,2.4rem)",
-                      color: COLOR.ink, letterSpacing: "-0.01em", margin: "6px 0 16px 0",
+                      fontFamily: "var(--font-display)",
+                      fontWeight: 400,
+                      fontSize: "clamp(1.6rem, 3vw, 2.1rem)",
+                      color: COLOR.ink,
+                      letterSpacing: "-0.015em",
+                      margin: "8px 0 0 0",
                     }}
                   >
                     {step.name}
                   </h2>
-                  <p style={{ fontFamily: "var(--font-sans)", fontWeight: 440, fontSize: 17, lineHeight: 1.7, color: COLOR.ink, margin: "0 0 16px 0" }}>
+                </div>
+
+                <div className="sm:col-span-8 flex flex-col gap-3">
+                  <p
+                    style={{
+                      fontFamily: "var(--font-sans)",
+                      fontWeight: 440,
+                      fontSize: 16,
+                      lineHeight: 1.7,
+                      color: COLOR.ink,
+                      margin: 0,
+                    }}
+                  >
                     {step.detail}
                   </p>
-                  <p style={{ fontFamily: "var(--font-sans)", fontWeight: 440, fontSize: 15, lineHeight: 1.65, color: COLOR.graphite, fontStyle: "italic", margin: 0 }}>
+                  <p
+                    className="pt-3 m-0"
+                    style={{
+                      borderTop: `1px solid ${COLOR.border}`,
+                      fontFamily: "var(--font-sans)",
+                      fontWeight: 500,
+                      fontSize: 14.5,
+                      lineHeight: 1.6,
+                      color: COLOR.graphite,
+                    }}
+                  >
                     {step.inPractice}
                   </p>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+
+        <div className="mt-14 text-center">
+          <a
+            href={buildWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="sevona-btn-signal"
+          >
+            <WhatsAppIcon size={16} />
+            <span>Start Step 01 on WhatsApp</span>
+          </a>
         </div>
       </div>
     </section>

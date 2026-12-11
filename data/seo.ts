@@ -1,25 +1,34 @@
 import { SEOMetadata } from "@/types";
 
-/**
- * Keyed by a page identifier, not a URL — so moving a route later
- * (changing `/work/[slug]` to `/case-studies/[slug]`, say) never
- * requires touching this file. `home` is the fallback every other
- * key inherits from via `getSEO()` in lib/content/seo.ts.
- */
 export const seoDefaults: Record<string, SEOMetadata> = {
   home: {
-    title: "SEVONA — Digital Product Studio",
+    title: "SEVONA — Websites Built for Real Businesses",
     description:
-      "SEVONA is a digital product studio. Every interface we ship is treated like it has to last a decade — because it does.",
+      "SEVONA is a digital studio designing and building business websites, online stores, portfolios, and custom web experiences that load fast and turn visitors into enquiries.",
   },
   work: {
     title: "Selected Work — SEVONA",
-    description: "Four projects. Four different problems. The same standard applied to all of them.",
+    description:
+      "Client websites, ecommerce builds, and interactive studio demos designed and engineered by SEVONA.",
+  },
+  services: {
+    title: "Services & Website Types — SEVONA",
+    description:
+      "Business websites, online stores, portfolios, and custom web experiences tailored to how your customers decide.",
+  },
+  process: {
+    title: "How We Work — SEVONA",
+    description:
+      "A clear, approachable four-step process from first conversation to launch.",
+  },
+  about: {
+    title: "About — SEVONA",
+    description:
+      "Why SEVONA builds clear, fast, lasting websites without agency bloat.",
+  },
+  contact: {
+    title: "Contact — SEVONA",
+    description:
+      "Start a WhatsApp conversation with SEVONA or share a short project brief.",
   },
 };
-
-/**
- * Per-project SEO is derived from project content itself (see
- * lib/content/seo.ts) rather than duplicated here — a project's
- * `summary` field already is its own description.
- */

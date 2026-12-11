@@ -5,4 +5,5 @@ export interface HeroContent {
   headline: string;
   lead: string;
   cta: CTA;
+  secondaryCta: CTA;
 }

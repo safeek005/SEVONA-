@@ -1,239 +1,354 @@
 import { Project } from "@/types";
 
-/**
- * The three real, shipped projects behind SEVONA's practice —
- * replacing the earlier fictional set (CivicOS, MeshAid, Vortex
- * Motorsports, Continuum). These have real screenshots because they
- * are real, live sites; the documentary structure and honesty rules
- * (no invented metrics, no fabricated outcomes) still apply exactly
- * as they did to the fictional projects.
- */
 export const projects: Project[] = [
   {
-    slug: "personal-portfolio",
-    name: "Personal Portfolio",
-    sector: "Personal practice",
+    slug: "voxxer-motorsports",
+    name: "Voxxer Motorsports",
+    sector: "Automotive performance & workshop",
+    websiteType: "Online Store & Workshop Platform",
+    kindLabel: "Client Project",
     status: "live",
-    year: "2025",
+    statusLabel: "Client Project · Maintenance",
+    statusNote:
+      "The public domain currently shows a maintenance screen while storefront updates are rolled out. This case study documents the platform SEVONA built.",
+    year: "2026",
     order: 1,
     published: true,
     featured: true,
     cardMotif: "none",
-    coverImage: { src: "/projects/personal-portfolio-cover.png", alt: "Personal Portfolio homepage — hero and live code mockup" },
-    liveUrl: "https://safeek.vercel.app",
-    summary: "A developer portfolio built to prove a claim rather than state it — real projects, real stack, real response time.",
-    teaser: [
-      {
-        label: "The Problem",
-        body: "Most student portfolios oversell with adjectives — \"passionate,\" \"expert\" — because they don't have much verifiable to point to instead.",
-      },
-      {
-        label: "The Thinking",
-        body: "Reuse the same discipline SEVONA applies to every case study: no claim on the page that a visitor couldn't go check for themselves.",
-      },
-      {
-        label: "The Design",
-        body: "A live code-editor mockup in the hero, real numbers instead of adjectives, and a project grid where every card leads somewhere real.",
-      },
-      {
-        label: "The Engineering",
-        body: "Next.js, Tailwind CSS, and Framer Motion — the same stack named in the mockup is the stack the page is actually built with.",
-      },
-      {
-        label: "The Result",
-        body: "A live site that is its own proof: the claim in the hero holds up under the same scrutiny it's asking a visitor to apply.",
-      },
-    ],
-    documentary: {
-      openingDevice: "typography",
-      heroFacts: [
-        { label: "Sector", value: "Personal practice" },
-        { label: "Status", value: "Live" },
-        { label: "Stack", value: "Next.js · Tailwind CSS · Framer Motion" },
-      ],
-      context:
-        "A portfolio has an unusual problem: it has to convince a visitor of the same craft it's demonstrating, at the same time. There's no separating the message from the medium.",
-      problem:
-        "Most portfolios at this stage either undersell real, working ability or oversell with vague adjectives — \"passionate,\" \"expert,\" \"innovative\" — precisely because they don't yet have much specific and verifiable to point to instead.",
-      research:
-        "Looking across developer portfolios and freelance marketplaces, one pattern held consistently: a live demo link did more convincing than any paragraph of description, and a specific number — a response time, a project count — read as more credible than an adjective ever could.",
-      constraints:
-        "Had to be buildable and maintainable by one person, alongside a full course load — which ruled out anything requiring a second person's ongoing involvement, a separate CMS to administer, or infrastructure that would need babysitting.",
-      thinking:
-        "Start from the actual content, not the layout. Write the real stats, the real bio, the real project descriptions first — then design a structure that gives each one room to be read clearly, rather than fitting real information into a template built for placeholder text.",
-      designDecisions:
-        "A clean, restrained visual language with one distinguishing device: a live code-editor mockup in the hero, showing an actual TypeScript object rather than a stock photograph of someone typing. What was left out: testimonial cards with no real testimonials in them, and a skills section with invented proficiency percentages.",
-      engineeringDecisions:
-        "Built on Next.js's App Router with Tailwind CSS for styling and Framer Motion for the hero's load-in and the scroll-triggered reveals — a stack chosen for being genuinely comfortable to maintain solo, not for being impressive to name-drop.",
-      motionPhilosophy:
-        "Motion is used exactly where it confirms something is real: a blinking cursor in the code mockup (the one piece of continuous animation on the page), and a hover state on the one proof-card that's supposed to be interactive. Nothing animates purely for entrance's sake.",
-      failuresEncountered:
-        "An early draft included a skills section with progress-bar-style proficiency indicators. It looked more impressive and was less honest — a bar implying \"73% at React\" measures nothing real. It was replaced with a plain grouped list.",
-      tradeOffsMade:
-        "Chose to show fewer projects, well-documented, over a longer list of thinner entries — a smaller portfolio that can be verified beats a longer one that can't.",
-      outcome:
-        "A live, working site that this very case study is an example of — the most direct proof available that the pixel-level care claimed in the hero holds up under its own scrutiny.",
-      lessonsLearned:
-        "That restraint is itself a credibility signal: leaving out a testimonials section with no real testimonials said more than filling it with placeholder quotes would have.",
-      reflection:
-        "The next version of this practice is what's being built right now — dedicated pages, real case studies, a contact flow that isn't just a form. Building v1 honestly is what made it possible to specify v2 accurately.",
-      crossLinkSlug: "spice-garden-restaurant",
-      images: [
-        { src: "/projects/personal-portfolio-detail-1.png", alt: "Personal Portfolio — the Selected Projects grid, in production" },
-        { src: "/projects/personal-portfolio-detail-2.png", alt: "Personal Portfolio — the About page, with education background and a live code snippet" },
-        { src: "/projects/personal-portfolio-detail-3.png", alt: "Personal Portfolio — Tools & Technologies, grouped by engineering application" },
-      ],
+    coverImage: {
+      src: "/projects/voxxer-cover.webp",
+      alt: "Voxxer Motorsports hero showcase — matte grey performance coupe in a dark studio bay",
+      caption: "Voxxer Motorsports brand and performance vehicle hero imagery.",
     },
-  },
-  {
-    slug: "spice-garden-restaurant",
-    name: "Spice Garden",
-    sector: "Restaurant, hospitality",
-    status: "live",
-    year: "2025",
-    order: 2,
-    published: true,
-    featured: true,
-    cardMotif: "none",
-    coverImage: { src: "/projects/spice-garden-cover.png", alt: "Spice Garden restaurant homepage — full-bleed hero photography and reservation CTA" },
-    liveUrl: "https://spice-garden-restaurant-five.vercel.app",
-    summary: "A full restaurant site — menu, gallery, reservations — built to make the food look real and the one action that matters impossible to miss.",
+    liveUrl: "https://www.voxxermotorsports.in/",
+    stack: ["TanStack Start", "React", "Tailwind CSS", "Drizzle ORM", "Neon PostgreSQL", "Razorpay"],
+    deliverables: [
+      "Performance parts storefront",
+      "Vehicle fitment selector",
+      "Workshop services pages",
+      "Cart & Razorpay checkout",
+      "Admin CMS & stock tools",
+    ],
+    summary:
+      "Client ecommerce storefront and workshop platform for performance parts, vehicle-fitment discovery, and custom installation bookings.",
     teaser: [
       {
-        label: "The Problem",
-        body: "Restaurant sites tend to divide their attention evenly across everything a restaurant does. A visitor deciding whether to book a table needs the site to divide its attention the way a diner would, not evenly.",
+        label: "What it is",
+        body: "An online storefront and workshop service hub for Voxxer Motorsports, an automotive upgrades business supplying performance parts alongside in-house installation.",
       },
       {
-        label: "The Thinking",
-        body: "Map the guest's actual path — discover, browse the menu, decide, book — and give each step of that path exactly one job on the page, not a little bit of everything on every screen.",
+        label: "What it needed",
+        body: "Car owners needed a reliable way to check part compatibility by vehicle make, model, and year—while also booking workshop services like lighting retrofits, audio tuning, and suspension setups.",
       },
       {
-        label: "The Design",
-        body: "A warm, full-bleed hero photograph, a featured-dishes grid with honest tags (Bestseller, Chef's Pick), and a tabbed menu so a visitor can jump straight to the category they want.",
-      },
-      {
-        label: "The Engineering",
-        body: "React with CSS Modules for scoped styling, a tabbed menu component, and a reservation form with real client-side validation on date, time, and party size.",
-      },
-      {
-        label: "The Result",
-        body: "A complete reservation flow, a browsable menu, and a gallery, all reachable within two taps of the homepage hero.",
+        label: "What SEVONA built",
+        body: "A dark-mode automotive storefront with a three-step Shop By Vehicle finder, category and brand filtering, product detail pages, Razorpay checkout, and dedicated workshop service pages with direct WhatsApp enquiry.",
       },
     ],
     documentary: {
       openingDevice: "image",
       heroFacts: [
-        { label: "Sector", value: "Restaurant, hospitality" },
-        { label: "Engagement", value: "Practice client project" },
-        { label: "Stack", value: "React · CSS Modules · JavaScript" },
+        { label: "Project Type", value: "Client Project · Ecommerce" },
+        { label: "Website Focus", value: "Parts Store & Workshop" },
+        { label: "Core Stack", value: "React · TanStack · PostgreSQL · Razorpay" },
       ],
-      context:
-        "A restaurant site built as a practice client engagement — a family-style Indian restaurant, presented with the heritage and warmth an in-person visit would actually have.",
-      problem:
-        "Restaurant sites often try to do everything at once — menu, story, gallery, reviews, reservations — with equal weight given to each, which means the one action that actually matters commercially (booking a table) has to compete for attention with a photo gallery.",
-      research:
-        "Looking at how real restaurant sites structure menu information — dietary tags, price clarity, honest dish descriptions — and how reservation forms commonly fail: too many required fields, unclear time-slot availability, no confirmation the guest can trust.",
-      constraints:
-        "Needed to read as premium without a real photography budget — meaning the design had to carry weight through typography, spacing, and color as much as through the food photography itself.",
-      thinking:
-        "Follow the guest's actual decision path — discover the restaurant, browse the menu, decide, book — and let each section of the page serve exactly one step, rather than spreading every kind of content evenly across the whole scroll.",
+      whatItIs:
+        "Voxxer Motorsports is an automotive performance parts retailer and custom installation workshop. The platform brings their parts catalog—featuring brands such as BMC high-flow air filters and Xenplus LED headlights and laser fog projectors—together with their hands-on installation services.",
+      whatItNeeded:
+        "Buying automotive parts online is frustrating when buyers cannot tell whether a component fits their car. Voxxer Motorsports needed one cohesive site where drivers could filter by vehicle make, model, and year, compare lighting and performance parts cleanly, complete orders online, or reach the workshop team for custom retrofits and audio builds.",
+      whatWeBuilt:
+        "SEVONA designed and engineered a full-stack storefront with a Shop By Vehicle selector, structured category navigation (Lighting, Fog, Air Filters, Interior, Exterior), variant pricing and stock tracking, cart drawer and Razorpay payment integration, order tracking, plus an admin dashboard for managing inventory, campaigns, and homepage sections.",
       designDecisions:
-        "A warm terracotta-and-cream palette against full-bleed hero photography, a featured-dishes grid with honest status tags, and a full menu with category tabs so a visitor can jump straight to what they came for. What got simplified: an initial version had five separate navigation destinations for menu content alone — collapsed into one tabbed component.",
+        "High-contrast charcoal surfaces paired with motorsport red and restrained gold accents keep product imagery legible and the primary shopping actions unmistakable. Workshop services—LED projector retrofits, custom upholstery, Android cockpit upgrades, DSP audio, suspension, and aero kits—live in dedicated scannable sections with direct WhatsApp consultation links.",
       engineeringDecisions:
-        "Built in React with CSS Modules for scoped, collision-free styling, plus a reservation form with genuine client-side validation on date, time, and party size rather than a form that silently accepts anything.",
-      motionPhilosophy:
-        "Minimal and functional: category-tab switches cross-fade, dish cards lift slightly on hover to read as clickable, and that's the full list — nothing animates just to fill a portfolio reel.",
-      failuresEncountered:
-        "An early gallery layout used a lightbox that blocked scrolling on mobile without an obvious close affordance. Replaced with a simple in-flow grid — less dramatic, considerably less likely to trap someone on a phone.",
+        "Built on TanStack Start and React with TypeScript, Drizzle ORM backed by Neon PostgreSQL, and Razorpay webhook handling. The storefront separates catalog browsing, vehicle fitment rules, and admin stock controls so the Voxxer team can update products and homepage campaigns without developer intervention.",
       tradeOffsMade:
-        "Chose a tabbed single full-menu view over separate pages per category — fewer page loads, and a visitor can compare a starter against a main course without losing their place.",
+        "Combining a full ecommerce catalog with a multi-category workshop showcase meant keeping navigation tight and moving deep filters into a dedicated shop view, rather than crowding the homepage with every SKU.",
       outcome:
-        "A complete, working reservation flow, a browsable menu with category filtering, and a gallery — the core commercial path from \"looks good\" to \"table booked\" fully functional end to end.",
-      lessonsLearned:
-        "That a gallery and a testimonials section are the easiest parts of a site to get visually right and the easiest to under-invest in structurally — worth planning their data model before their visual design, not after.",
+        "A unified commerce and workshop platform covering product discovery, vehicle compatibility, online payments, and installation enquiries—documented here so the work remains easy to evaluate even during live maintenance updates.",
+      outcomeLabel: "Current Status",
       reflection:
-        "The next version of this project would spend more of its planning time on the guest-review data itself — where reviews come from, how they're moderated — before touching the visual layout for displaying them.",
-      crossLinkSlug: "elevate-digital",
+        "Good automotive ecommerce removes guesswork before checkout—starting with fitment clarity and a direct line to the workshop when a build needs human advice.",
+      crossLinkSlug: "the-magazine-co",
       images: [
-        { src: "/projects/spice-garden-detail-1.png", alt: "Spice Garden — Featured Dishes grid with honest status tags" },
-        { src: "/projects/spice-garden-detail-2.png", alt: "Spice Garden — the reservation flow, with live hours and contact detail" },
-        { src: "/projects/spice-garden-detail-3.png", alt: "Spice Garden — the About page, telling the restaurant's own story" },
+        {
+          src: "/projects/voxxer-detail-1.webp",
+          alt: "Voxxer Motorsports workshop installation photography featuring a grey performance coupe",
+          caption: "Workshop installation and custom stance photography used across service pages.",
+        },
+        {
+          src: "/projects/voxxer-detail-2.webp",
+          alt: "Voxxer Motorsports LED projector and headlight retrofit product lighting visual",
+          caption: "High-lumen LED and projector lighting department showcase.",
+        },
+        {
+          src: "/projects/voxxer-detail-3.webp",
+          alt: "Voxxer Motorsports carbon diffuser and exhaust performance parts visual",
+          caption: "Performance hardware and aero exterior category showcase.",
+        },
       ],
     },
   },
   {
-    slug: "elevate-digital",
-    name: "Elevate Digital",
-    sector: "Marketing agency",
+    slug: "the-magazine-co",
+    name: "The Magazine Co.",
+    sector: "Personalized print & gifting",
+    websiteType: "Custom Storefront",
+    kindLabel: "Client Project",
     status: "live",
-    year: "2025",
+    statusLabel: "Client Project · Live",
+    year: "2026",
+    order: 2,
+    published: true,
+    featured: true,
+    cardMotif: "none",
+    coverImage: {
+      src: "/projects/magazine-cover.webp",
+      alt: "The Magazine Co. homepage showing the headline 'Turn Your Memories Into a Magazine' and printed edition previews",
+      caption: "Homepage hero with clear gift proposition and interactive edition previews.",
+    },
+    liveUrl: "https://mazine-tan.vercel.app/",
+    stack: ["Next.js", "React", "Tailwind CSS", "Interactive Preview Studio"],
+    deliverables: [
+      "Editorial brand storefront",
+      "Interactive edition previews",
+      "Multi-occasion catalog",
+      "Page-length pricing & cart",
+    ],
+    summary:
+      "Client storefront turning customer photos and stories into custom art-directed, 200 GSM archival printed magazines.",
+    teaser: [
+      {
+        label: "What it is",
+        body: "A personalized printed-magazine storefront where gift givers turn camera-roll photos, inside jokes, and letters into custom-bound keepsake publications.",
+      },
+      {
+        label: "What it needed",
+        body: "First-time visitors had to grasp what a custom magazine actually looks and feels like, choose an occasion easily, and customize page length without getting lost in a complicated design tool.",
+      },
+      {
+        label: "What SEVONA built",
+        body: "An editorial storefront with tactile photography, interactive preview editions, a three-step creation journey, occasion cards, and clear 12-to-24-page pricing tiers connected to an interactive builder and cart.",
+      },
+    ],
+    documentary: {
+      openingDevice: "image",
+      heroFacts: [
+        { label: "Project Type", value: "Client Project · Live" },
+        { label: "Website Focus", value: "Personalized Print Ecommerce" },
+        { label: "Key Flow", value: "Edition Picker · Page Tiers · Cart" },
+      ],
+      whatItIs:
+        "The Magazine Co. transforms personal photos, notes, and milestone stories into physical printed magazines on 200 GSM matte archival paper with layflat thread binding. Rather than selling generic photo books, the brand positions each order like a bespoke editorial issue.",
+      whatItNeeded:
+        "Shoppers buying a personalized gift need two things immediately: proof that the finished print looks refined rather than homemade, and a simple path to start customizing—whether they want to lay out pages themselves or hand photos to an editorial team.",
+      whatWeBuilt:
+        "SEVONA created a warm, print-inspired storefront structured around clear storytelling: an immediate hero with real magazine spread previews, a 'How It Works' three-step breakdown, curated occasion editions (Birthday, Anniversary, Couple, Friendship, Travel), tactile paper-quality highlights, and transparent 12, 16, 20, and 24-page pricing tiers.",
+      designDecisions:
+        "Warm ivory paper tones, deep burgundy accents, and editorial serif headings mirror the look of an independent print publication. Real overhead spread photographs sit front and center so visitors can inspect paper texture, typography, and binding before clicking 'Create Your Magazine'.",
+      engineeringDecisions:
+        "Structured around modular edition data, interactive preview cards, and a step-by-step customization workflow that lets customers select an edition, choose self-design or done-for-you editorial layout, pick page length, and add directly to the slide-out cart.",
+      tradeOffsMade:
+        "Instead of dropping every visitor straight into a heavy blank canvas editor, the storefront earns clarity first—explaining print specs, showing finished spreads, and letting buyers pick an occasion before entering customization.",
+      outcome:
+        "A live, approachable personalized-gifting storefront that pairs print-magazine warmth with clear ecommerce structure from landing to cart.",
+      outcomeLabel: "Live Outcome",
+      reflection:
+        "When a product is emotional and custom-made, clarity in pricing and physical craft details does far more selling than flashy effects.",
+      crossLinkSlug: "maison",
+      images: [
+        {
+          src: "/projects/magazine-detail-1.webp",
+          alt: "The Magazine Co. editorial positioning section — 'Digital chats vanish. A printed magazine lasts a lifetime.'",
+          caption: "Brand positioning and three-step creation overview.",
+        },
+        {
+          src: "/projects/magazine-detail-2.webp",
+          alt: "The Magazine Co. curated editions grid showing Friendship and Travel Editions with pricing",
+          caption: "Occasion-based editions with real physical magazine photography.",
+        },
+        {
+          src: "/projects/magazine-detail-3.webp",
+          alt: "The Magazine Co. 12 to 24 page length pricing tiers from ₹549 to ₹1,099",
+          caption: "Transparent page-count pricing tiers and clear inclusions.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "maison",
+    name: "MAISON",
+    sector: "Contemporary fashion",
+    websiteType: "Fashion Ecommerce Demo",
+    kindLabel: "Demo / Concept",
+    status: "concept",
+    statusLabel: "Demo / Concept · Live",
+    statusNote:
+      "Fictional luxury fashion storefront demo created by SEVONA to demonstrate editorial merchandising, filtering, and lookbook pacing.",
+    year: "2026",
     order: 3,
     published: true,
     featured: true,
     cardMotif: "none",
-    coverImage: { src: "/projects/elevate-digital-cover.png", alt: "Elevate Digital Solutions homepage hero" },
-    liveUrl: "https://elevate-digital-solutions.vercel.app",
-    summary: "A complete marketing-agency site — services, case studies, transparent pricing, FAQ — sequenced to earn a consultation booking.",
+    coverImage: {
+      src: "/projects/maison-cover.webp",
+      alt: "MAISON fashion ecommerce concept homepage — 'The Art of Quiet Luxury' Autumn/Winter 2026 hero",
+      caption: "Editorial full-bleed hero with collection rail and direct shop entry.",
+    },
+    liveUrl: "https://maison-three-beta.vercel.app/",
+    stack: ["Next.js", "React", "Tailwind CSS", "Responsive Merchandising UI"],
+    deliverables: [
+      "Concept fashion storefront",
+      "Category & filterable catalog",
+      "Editorial lookbook & heritage pages",
+      "Quick-add & wishlist flows",
+    ],
+    summary:
+      "Fictional luxury fashion ecommerce concept demonstrating editorial lookbook pacing, clean product filtering, and mobile-ready merchandising.",
     teaser: [
       {
-        label: "The Problem",
-        body: "Agency sites have to do a lot of persuading in one scroll — services, proof, and pricing all have to land before a visitor reaches the contact form, or they leave before deciding.",
+        label: "What it is",
+        body: "A complete concept storefront for a fictional contemporary fashion label (MAISON), labeled transparently as a SEVONA demo across its own navigation and concierge button.",
       },
       {
-        label: "The Thinking",
-        body: "Sequence trust deliberately: stats first, then services, then proof, then price — removing price anxiety only after credibility has already been established, not before.",
+        label: "What it explores",
+        body: "How an online clothing brand can balance atmospheric editorial campaigns with fast, practical shopping—clean category tabs, size/color filters, and quick-add product cards.",
       },
       {
-        label: "The Design",
-        body: "A confident blue palette, alternating white and light-blue panels for rhythm, and a three-tier pricing table with one option clearly marked as recommended.",
-      },
-      {
-        label: "The Engineering",
-        body: "React and Tailwind CSS; an accordion component for the FAQ, and one shared card layout reused across all the example case studies.",
-      },
-      {
-        label: "The Result",
-        body: "A coherent, content-dense marketing site — services, proof, pricing, and FAQ all in one clear sequence — with a working, validated contact form as the final step.",
+        label: "What SEVONA built",
+        body: "Multi-page storefront architecture covering Home, Shop All, New Arrivals, Women, Men, Streetwear, Accessories, Collections, Heritage, Lookbook, and Wishlist.",
       },
     ],
     documentary: {
-      openingDevice: "sentence",
+      openingDevice: "image",
       heroFacts: [
-        { label: "Sector", value: "Marketing agency" },
-        { label: "Engagement", value: "Practice client project" },
-        { label: "Stack", value: "React · JavaScript · Tailwind CSS" },
+        { label: "Project Type", value: "Demo / Concept · Live" },
+        { label: "Website Focus", value: "Editorial Fashion Ecommerce" },
+        { label: "Pages Built", value: "Home · Shop · Lookbook · Heritage" },
       ],
-      context:
-        "A digital-marketing agency site built as a practice engagement — the most content-dense of the three real projects, and the clearest test of keeping a long page still feel organized rather than exhausting.",
-      problem:
-        "A visitor arriving at an agency site is being asked to trust a stranger with real money. Every section — services, proof, price — has to do real persuading work before the contact form, or the visitor simply leaves.",
-      research:
-        "Looking at how agency sites typically sequence trust signals: stats up top, a service breakdown, proof in the form of case studies, and only then price — price anxiety gets addressed after credibility, not before it.",
-      constraints:
-        "Needed to hold together as one coherent page despite covering an unusually wide range of content types — stats, services, differentiators, case studies, testimonials, pricing, and FAQ — without any one section feeling bolted on.",
-      thinking:
-        "Build the page as a deliberate sequence, not a checklist: hero stats, services, differentiators, case studies, testimonials, pricing, FAQ, contact — each section earning the visitor's attention for the next one, not just occupying its own scroll position.",
+      whatItIs:
+        "MAISON is a fictional contemporary fashion brand created by SEVONA as an interactive ecommerce demonstration. Every demo cue—including the vertical rail label ('SEVONA DEMO') and concierge button ('CONCIERGE (DEMO)')—is kept explicit so visitors know it is a concept build.",
+      whatItNeeded:
+        "Fashion websites often swing between two extremes: slow editorial lookbooks where you cannot find the buy button, or sterile grids with zero brand atmosphere. This concept set out to combine both cleanly.",
+      whatWeBuilt:
+        "A cohesive multi-route storefront featuring Collection IV hero storytelling, a New Arrivals carousel with color swatches and quick-add buttons, four category cards (Women, Men, Streetwear, Accessories), a filterable Shop All archive by category, size, color, and price, plus Heritage and Lookbook editorial pages.",
       designDecisions:
-        "A confident blue palette with alternating white and light-blue panel sections for rhythm across a long page, and a three-tier pricing table with a clearly marked \"Most Popular\" option, so a hesitant visitor has a recommended default rather than three equal, undifferentiated choices.",
+        "Restrained warm-stone backgrounds, sharp hairline dividers, crisp editorial serif display titles paired with uppercase tracked metadata, and uncluttered 3:4 garment frames let photography carry the brand without visual noise.",
       engineeringDecisions:
-        "Built in React with Tailwind CSS; the FAQ section uses a proper accordion component, and the case-studies section reuses one shared card layout across all three example client stories rather than three hand-built variants.",
-      motionPhilosophy:
-        "Section entrances use a single consistent fade-and-rise; the FAQ accordion expands and collapses smoothly; the pricing table's recommended tier is marked by a static badge, not an animated flourish — restraint, deliberately, on the page that could most easily have overdone it.",
-      failuresEncountered:
-        "An early draft of the case-studies section used real-sounding but invented statistics for the example clients. On review, that read as exactly the kind of fabricated proof this whole practice is built to avoid — the copy was rewritten to frame those examples honestly as illustrative, not verified outcomes.",
+        "Organized with reusable product cards, client-side filtering across 36 catalog pieces by category, size, color, and sort order, and dedicated collection routes so each merchandising view remains fast and linkable.",
       tradeOffsMade:
-        "Chose three pricing tiers over a single custom-quote-only model — a visitor gets an immediate sense of scale and cost before ever having to start a conversation, at the cost of a slightly less tailored first impression.",
+        "Because this is a studio demonstration rather than a live retail merchant, checkout and concierge actions operate as demo flows rather than processing real payments.",
       outcome:
-        "A complete, working marketing site — services, proof, transparent pricing, and FAQ in one clear sequence, with a validated contact form as the final, working step of that sequence.",
-      lessonsLearned:
-        "That a long page's biggest risk isn't length — it's inconsistency. One shared card language across every proof section is what kept a content-dense page from feeling assembled rather than designed.",
+        "A live, browsable fashion ecommerce reference showing prospective retail clients exactly how editorial brand storytelling and clean catalog usability fit together.",
+      outcomeLabel: "Demo Purpose",
       reflection:
-        "Worth being explicit about: the example client case studies and figures on this demo site are illustrative content for the template, not verified business outcomes — a distinction worth stating plainly, consistent with this whole practice's own honesty standard.",
-      crossLinkSlug: "personal-portfolio",
+        "Building real interactive concept demos lets business owners click through a working storefront rather than imagining how their catalog might feel.",
+      crossLinkSlug: "frame-and-forever",
       images: [
-        { src: "/projects/elevate-digital-detail-1.png", alt: "Elevate Digital — What Our Clients Say testimonial grid" },
-        { src: "/projects/elevate-digital-detail-2.png", alt: "Elevate Digital — three-tier pricing table" },
-        { src: "/projects/elevate-digital-detail-3.png", alt: "Elevate Digital — The Elevate Advantage, four value propositions" },
+        {
+          src: "/projects/maison-detail-1.webp",
+          alt: "MAISON New Arrivals four-column product grid with color swatches and INR pricing",
+          caption: "New Arrivals product shelf with color swatches and quick-add actions.",
+        },
+        {
+          src: "/projects/maison-detail-2.webp",
+          alt: "MAISON Shop by Category tiles and split campaign editorial section 'Defined by the Details'",
+          caption: "Category cards paired with full-width editorial split storytelling.",
+        },
+        {
+          src: "/projects/maison-detail-3.webp",
+          alt: "MAISON Shop All catalog page with category, size, colour, and price filters",
+          caption: "Filterable Shop All catalog across Women, Men, Streetwear, and Accessories.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "frame-and-forever",
+    name: "Frame & Forever",
+    sector: "Wedding photography & cinema",
+    websiteType: "Photography Showcase Demo",
+    kindLabel: "Demo / Concept",
+    status: "concept",
+    statusLabel: "Demo / Concept · Showcase",
+    statusNote:
+      "Studio concept website using fictional studio details and sample booking workflows (not a paid client deployment).",
+    year: "2026",
+    order: 4,
+    published: true,
+    featured: true,
+    cardMotif: "none",
+    coverImage: {
+      src: "/projects/photography-cover.webp",
+      alt: "Frame & Forever wedding photography showcase demo hero — Udaipur courtyard portrait",
+      caption: "Opening full-bleed portfolio frame for the Udaipur & Mumbai studio concept.",
+    },
+    liveUrl: "https://photography-eight-chi.vercel.app/",
+    stack: ["Next.js", "React", "Tailwind CSS", "Story Journal Routing"],
+    deliverables: [
+      "Full-bleed portfolio hero",
+      "Curated 7-frame exhibition strip",
+      "Individual story journal routes",
+      "Sample enquiry workflow",
+    ],
+    summary:
+      "Editorial wedding photography and cinema demo website featuring couple story journals, calm full-bleed pacing, and a sample booking flow.",
+    teaser: [
+      {
+        label: "What it is",
+        body: "A photography portfolio demo website ('Frame & Forever') built by SEVONA with fictional studio details to demonstrate how creative studios can present multi-day commissions online.",
+      },
+      {
+        label: "What it explores",
+        body: "How to pace large photo galleries into quiet narrative scenes—moving from a single opening frame into curated story journals rather than crowded thumbnail grids.",
+      },
+      {
+        label: "Demo scope",
+        body: "Live as an interactive concept showcase: core story routes and gallery layouts are browsable, while contact details and the enquiry form remain sample workflows.",
+      },
+    ],
+    documentary: {
+      openingDevice: "image",
+      heroFacts: [
+        { label: "Project Type", value: "Demo / Concept · Showcase" },
+        { label: "Website Focus", value: "Photography Portfolio Demo" },
+        { label: "Current State", value: "Live Demo · Sample Content" },
+      ],
+      whatItIs:
+        "Frame & Forever is an editorial wedding photography and cinema demo website built by SEVONA. It uses a fictional studio identity (based in Udaipur and Mumbai) to demonstrate visual pacing, typography, and story-journal navigation for photography and creative businesses.",
+      whatItNeeded:
+        "Photographers and creative studios need a site where full-bleed imagery feels intimate and calm, visitors can open complete multi-photo story journals easily, and prospective clients have a clear enquiry flow tailored to event dates and locations.",
+      whatWeBuilt:
+        "A dark-canvas portfolio layout with an opening hero frame, numbered visual scenes, a seven-frame exhibition sequence linking into six sample couple collections, individual story journal pages (such as Udaipur and Jaipur celebrations), and an event-specific sample enquiry form.",
+      designDecisions:
+        "Deep obsidian backgrounds and warm editorial serif titles allow richly colored Indian wedding photography and gold/crimson tones to stand out without bright UI chrome competing around the edges.",
+      engineeringDecisions:
+        "Built with dedicated dynamic story routes (/stories/[slug]) so each sample celebration loads its own narrative, pull quote, and numbered gallery sequence cleanly.",
+      tradeOffsMade:
+        "As a studio concept demo rather than a paid commission, image payloads and booking submission remain framed for demonstration rather than connected to a live studio inbox.",
+      outcome:
+        "A live, inspectable portfolio demo showing creative businesses how SEVONA approaches visual pacing and story-led layouts.",
+      outcomeLabel: "Demo Purpose",
+      reflection:
+        "Visual portfolios only feel effortless when heavy photography is balanced with fast mobile delivery—something we actively tune before taking any showcase into production.",
+      crossLinkSlug: "voxxer-motorsports",
+      images: [
+        {
+          src: "/projects/photography-detail-1.webp",
+          alt: "Frame & Forever Scene 01 — 'Where light meets devotion' Lake Pichola Udaipur frame",
+          caption: "Scene-by-scene storytelling section with muted typography over photography.",
+        },
+        {
+          src: "/projects/photography-detail-2.webp",
+          alt: "Frame & Forever Scene 02 — 'Heirloom weight, held lightly' three-photo detail composition",
+          caption: "Asymmetric multi-frame detail composition highlighting bridal craftsmanship.",
+        },
+        {
+          src: "/projects/photography-detail-3.webp",
+          alt: "Frame & Forever individual story journal page for Aarav & Meera in Udaipur",
+          caption: "Dedicated story journal route (/stories/udaipur-royal-wedding) with narrative framing.",
+        },
       ],
     },
   },

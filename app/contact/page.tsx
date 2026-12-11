@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
-import { getPartnershipContent, getContactInfo } from "@/lib/content";
-import { Partnership } from "@/components/partnership/Partnership";
+import { getContactInfo, getSEO } from "@/lib/content";
 import { QuoteRequest } from "@/components/partnership/QuoteRequest";
 
-export const metadata: Metadata = {
-  title: "Contact — SEVONA",
-  description: "What are you trying to build?",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getSEO("contact");
+  return { title: seo.title, description: seo.description };
+}
 
 export default async function Page() {
-  const [partnershipContent, contactInfo] = await Promise.all([getPartnershipContent(), getContactInfo()]);
+  const contactInfo = await getContactInfo();
   return (
-    <main style={{ paddingTop: 60 }}>
-      <Partnership content={partnershipContent} standalone />
+    <main>
       <QuoteRequest info={contactInfo} />
     </main>
   );
